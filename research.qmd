@@ -1,0 +1,52 @@
+﻿---
+title: "Research"
+description: "Primary field research, longitudinal household econometrics, and reproducible empirical workflows by Malik Ishola Kolade."
+---
+
+<p class="section-intro">My research spans <strong>primary household survey execution</strong> in Lagos State and <strong>longitudinal panel econometrics</strong>—connecting ground-level data collection with causal inference and out-of-wave machine learning.</p>
+
+## Core Research Domains
+
+::: {.card-grid}
+::: {.info-card}
+### Primary Field Research & Surveys
+Executing structured household and water-vendor interviews alongside neighbourhood water-access and quality surveys across diverse communities in Lagos State, enforcing live questionnaire checks and field data-quality controls.
+:::
+
+::: {.info-card}
+### Longitudinal & Panel Econometrics
+Multi-wave survey harmonisation, Two-Way Fixed Effects (`TWFE`), Mundlak Correlated Random Effects (`CRE`), weighted Oaxaca-Blinder decompositions, and Inverse Probability of Attrition Weighting (`IPAW`).
+:::
+
+::: {.info-card}
+### Reproducible Research Tooling
+Building automated data-validation pipelines, checksum-verified World Bank data clients, and documented Parquet/CSV datasets that make empirical workflows transparent and auditable.
+:::
+:::
+
+## Active & Flagship Research Work
+
+::: {.project-card .flagship-card}
+<span class="tag">WORKING PAPER · PANEL ECONOMETRICS & ML</span>
+
+### Welfare Dynamics, Shock Vulnerability, and Out-of-Wave ML Targeting in Nigeria (2010–2024)
+Harmonised **519 raw LSMS-ISA files** across five waves of the Nigeria General Household Survey–Panel (`24,242` household-wave records; `8,584` unique households) to quantify 14-year real consumption erosion (`−31.8%`), decompose the 2023/24 food-insecurity surge (`86.0%` macroeconomic regime shift), estimate within-household `TWFE` resilience buffers, and evaluate out-of-wave Proxy Means Testing under fiscal budget caps.
+
+[Read Full Case Study →](projects/ghs-panel.qmd){.project-link}
+:::
+
+## Empirical Standards & Mentorship
+
+- **Survey Data Quality & Provenance:** Combining firsthand field interviewing experience with strict secondary data auditing—preserving missingness transparently, verifying longitudinal household keys, and testing baseline covariate balance (`|Normalized Diff| ≤ 0.154`).
+- **Academic & Quantitative Mentorship:** Guided **25+ undergraduate research projects** from topic framing and credible data sourcing through econometric estimation, diagnostic testing, and plain-language interpretation.
+
+::: {.feature-band}
+## Research Collaborations & Working Papers
+
+If you are looking for support on primary survey design, panel data harmonisation, econometric modelling, or would like to request draft manuscripts, reach out directly.
+
+::: {.actions}
+[Get in Touch](contact.qmd){.btn-primary-custom}
+[View Complete CV](cv.qmd){.btn-secondary-custom}
+:::
+:::

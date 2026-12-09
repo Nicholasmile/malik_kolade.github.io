@@ -1,0 +1,44 @@
+---
+title: "Contact"
+description: "Get in touch with Malik Ishola Kolade regarding Data Science, Quantitative Research, Business Analytics, or collaboration opportunities."
+---
+
+<p class="section-intro">Available for <strong>Data Science, Quantitative Research, Business Analytics, and Policy Analytics</strong> roles, as well as empirical research collaborations and data-workflow consulting.</p>
+
+::: {.card-grid}
+::: {.info-card}
+### Email
+For roles, research collaborations, or project inquiries, email is the fastest way to reach me directly.
+
+[theonlykolademalik@gmail.com](mailto:theonlykolademalik@gmail.com){.project-link}
+:::
+
+::: {.info-card}
+### GitHub
+Explore my code repositories, reproducible notebooks, econometric pipelines, and software projects.
+
+[github.com/Nicholasmile](https://github.com/Nicholasmile){.project-link}
+:::
+
+::: {.info-card}
+### Location & Availability
+Based in **Lagos, Nigeria** — open to local, hybrid, and remote analytical roles or research engagements.
+
+[Download CV (PDF)](assets/Malik_Kolade_CV.pdf){.project-link download="Malik_Kolade_CV.pdf"}
+:::
+:::
+
+::: {.feature-band}
+## What to include in your message
+
+If you are reaching out about a role, research project, or data problem, sharing a brief overview helps me respond with relevant examples:
+
+- **Role or project scope:** the business, policy, or research question you are working on.
+- **Timeline & format:** full-time, contract, fellowship, or short-term research support.
+- **Code & working papers:** if you would like access to private repositories (such as the full Nigeria GHS-Panel pipeline) or draft manuscripts, let me know your context and I will be glad to share them.
+
+::: {.actions}
+[Send an Email](mailto:theonlykolademalik@gmail.com?subject=Portfolio%20Inquiry%20%E2%80%94%20Malik%20Kolade){.btn-primary-custom}
+[View My CV](cv.qmd){.btn-secondary-custom}
+:::
+:::

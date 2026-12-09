@@ -1,0 +1,137 @@
+---
+title: "Nigeria GHS-Panel (2010–2024): Welfare Dynamics & ML Targeting"
+description: "Harmonising 5 waves of Nigeria's GHS-Panel (24,242 observations; 8,584 households) to model shock vulnerability and evaluate out-of-wave Proxy Means Testing."
+date: 2026-12-01
+categories: [Econometrics, Machine Learning, Python, Panel Data]
+image: ../assets/fig_11_1_macro_welfare_food_security.png
+toc: true
+---
+
+<span class="tag">Panel Econometrics</span> <span class="tag">Machine Learning</span> <span class="tag">Python</span> <span class="tag">World Bank LSMS-ISA</span> <span class="tag">Policy Research</span>
+
+::: {.feature-band}
+## Longitudinal welfare dynamics and ML social-protection targeting in Nigeria
+
+Harmonising **5 waves of the Nigeria General Household Survey–Panel (2010/11–2023/24)**—across **519 raw survey files**, **24,242 household-wave observations**, and **8,584 unique households**—to identify what buffers households against inflation shocks and test out-of-wave Proxy Means Testing (PMT).
+
+[Request Code & Working Paper](../contact.qmd){.btn-primary-custom}
+[Explore Research Experience](../research.qmd){.btn-secondary-custom}
+:::
+
+::: {.stat-strip}
+::: {.stat}
+**−31.8% welfare**
+<span>National real consumption (2010–2024)</span>
+:::
+::: {.stat}
+**86.0% macro shift**
+<span>Share of 2023/24 FIES surge from regime shift</span>
+:::
+::: {.stat}
+**81.7% precision**
+<span>Top-10% out-of-wave Wave 5 targeting</span>
+:::
+::: {.stat}
+**24,242 records**
+<span>Harmonised panel across 8,584 households</span>
+:::
+:::
+
+<p class="metric-note">All figures are survey-weighted or evaluated out-of-wave on Wave 5 (2023/24) using models trained strictly on Waves 1–4.</p>
+
+## The policy and empirical question
+
+Between 2010 and 2024, Nigerian households experienced a decade-long erosion of real purchasing power followed by an acute cost-of-living shock. For economists and policymakers designing Nigeria’s **National Social Register (NSR)** and shock-responsive cash transfers, single-wave cross-sectional snapshots confuse chronic structural poverty with acute macroeconomic shock vulnerability.
+
+This project builds an end-to-end, leakage-free econometrics and machine-learning pipeline to answer two questions:
+
+1. **What protects households within their own lifecycles?** Which assets, tenure arrangements, and community characteristics causally buffer consumption and food adequacy over time?
+2. **How should Proxy Means Tests adapt during macro crises?** How accurately can pre-crisis ML models rank food-insecure households out-of-wave when inflation shifts the entire welfare distribution?
+
+## End-to-end harmonisation & validation pipeline
+
+::: {.card-grid}
+::: {.info-card}
+### 1. Multi-wave panel harmonisation
+Merged 519 raw LSMS-ISA CSVs across Waves 1–5 into a validated **104-column Parquet panel** (`24,242` observations; `8,584` unique households), standardising consumption, `FIES`/`rCSI`, shocks, PCA assets, tenure, credit, and geospatial features (`EVI/NDVI`).
+:::
+::: {.info-card}
+### 2. Attrition & weighting audits
+Verified cross-wave household keys, survey sampling weights, a balanced 5-wave panel (`1,352` households), and Inverse Probability of Attrition Weights (`IPAW`), with all 13 Wave 1 baseline covariates satisfying Imbens–Wooldridge balance (`|Normalized Diff| ≤ 0.154`).
+:::
+::: {.info-card}
+### 3. Econometrics & out-of-wave ML
+Estimated Two-Way Fixed Effects (`TWFE`), Mundlak Correlated Random Effects (`CRE`), weighted Oaxaca-Blinder decompositions, and strict out-of-wave (`Waves 1–4 → Wave 5`) targeting models across Top 10%, 20%, and 30% budget caps.
+:::
+:::
+
+## Empirical & policy findings
+
+::: {.panel-tabset}
+
+### 1. Welfare & Food-Security Trajectory
+Survey-weighted real per-capita consumption (in constant 2018 ₦) contracted across every wave, while moderate-to-severe food insecurity (`FIES ≥ 4`) jumped by **+24.55 percentage points** between 2018/19 and 2023/24—with **28.4%** of Wave 5 households experiencing severe deprivation (`FIES ≥ 7`).
+
+| Indicator | 2010/11 (Wave 1) | 2018/19 (Wave 4) | 2023/24 (Wave 5) | Net Change |
+|---|---:|---:|---:|---:|
+| **National real consumption** | ₦289,743 | ₦213,927 | ₦197,653 | **−31.8%** |
+| **Urban real consumption** | ₦372,422 | — | ₦239,690 | **−35.6%** |
+| **Rural real consumption** | ₦234,590 | — | ₦170,689 | **−27.2%** |
+| **Food-price shock incidence** | — | 18.5% | 78.2% | **+59.7 pp** |
+| **Moderate/severe FIES (`≥ 4`)** | — | 32.9% | 57.5% | **+24.55 pp** |
+| **Formal safety-net coverage** | — | 10.4% | 3.8% | **−6.6 pp** |
+
+- **Oaxaca-Blinder Decomposition:** Although food-price shock reports quadrupled (`18.5% → 78.2%`), observed covariate shifts explained only **14.0% (`+3.43 pp`)** of the FIES surge. The remaining **86.0% (`+21.12 pp`)** stemmed from an economy-wide macroeconomic structural shift following the 2023 fuel-subsidy removal, exchange-rate unification, and ~40% food inflation.
+
+![Figure 1: Empirical welfare dynamics and food-security trajectory across Nigeria GHS-Panel Waves 1–5 (2010–2024).](../assets/fig_11_1_macro_welfare_food_security.png){width=100%}
+
+### 2. Within-Household Resilience (TWFE & CRE)
+Cluster-robust Mundlak Wald tests reject standard Random Effects across all outcomes (`p < 10⁻⁸`), confirming substantial unobserved household heterogeneity:
+
+| Factor / Shock | Estimation | Estimated Effect | Significance |
+|---|---|---:|---:|
+| **Durable assets (`+1 SD` PCA index)** | Within-HH TWFE | **+6.07%** real welfare | `p < 0.01` |
+| **Owned agricultural plots** | Within-HH TWFE | **+4.07%** real welfare | `p < 0.05` |
+| **Credit access (formal/informal)** | Within-HH TWFE | **+3.67%** real welfare | `p < 0.10` |
+| **Dwelling ownership** | Within-HH TWFE | **−3.85 pp** 12m food shortage | `p < 0.01` |
+| **Transition to female headship** | Within-HH TWFE | **−7.61%** welfare / **+0.48** FIES | `p < 0.01` / `p < 0.05` |
+| **Food-price shock** | Within-HH TWFE | **+14.97 pp** food shortage / **+5.54 pp** severe FIES | `p < 0.01` |
+| **Climate / agricultural shock** | Within-HH TWFE | **+11.32 pp** 12m food shortage | `p < 0.01` |
+| **Head education (`+1` tier)** | Mundlak CRE | **+7.01%** real welfare | `p < 0.01` |
+| **Road remoteness (`+1` log-km)** | Mundlak CRE | **−2.76%** real welfare | `p < 0.01` |
+
+- **Why expenditure alone understates crisis distress:** Cross-sectionally, female-headed households appear `8.32%` wealthier because they are concentrated in higher-expenditure Southern states—masking the sharp `-7.61%` drop when a household transitions into female headship via widowhood or separation. Similarly, climate and health shocks slightly raise measured expenditure (`+3.0%` to `+6.6%`) via distress medical and market food outlays even as caloric adequacy falls.
+
+![Figure 2: Within-household resilience factors and shock decomposition estimates across panel specifications.](../assets/fig_11_2_zonal_divergence_and_decomposition.png){width=100%}
+
+### 3. Out-of-Wave ML Targeting (`Waves 1–4 → Wave 5`)
+Models were trained strictly on pre-2020 waves (`Waves 1–4`) and evaluated out-of-sample on `Wave 5 (2023/24)` under realistic fiscal coverage caps:
+
+- **Ultra-poor emergency relief (`Top 10%` budget cap):** Augmenting baseline demographic-and-shock PMT predictors with durable assets, dwelling/plot tenure, credit access, and road/market remoteness raises Wave 5 targeting precision to **80.0%–81.7%** (`+1.3` to `+1.5 pp` over baseline) for moderate/severe FIES, and **48.6%–50.1%** (`+3.6` to `+3.8 pp`, **1.76× lift** over random selection) for severe hunger (`FIES ≥ 7`).
+- **Broad shock expansion (`Top 30%` budget cap):** When expanding coverage during a nationwide inflation shock, **L2-regularized Logistic Regression** (`ROC-AUC = 0.6791` on FIES; `0.6754` on food shortage) outperforms Random Forest and Gradient Boosting (`0.6046–0.6589`), which overfit pre-crisis regional and asset interactions that break down under macro price shifts.
+
+![Figure 3: Out-of-wave Wave 5 Proxy Means Testing targeting precision and lift across budget caps.](../assets/fig_11_3_econometrics_and_ml_synthesis.png){width=100%}
+
+### 4. Social Protection Design Implications
+- **Separate chronic vs. shock-responsive targeting:** Reserve static asset-based Proxy Means Tests for chronic poverty identification, while incorporating high-frequency market-price triggers and rapid eligibility recalibration during inflation shocks.
+- **Add vulnerability transition flags:** Recent widowhood or spousal separation triggers acute welfare and food-security drops that static regional averages miss.
+- **Combine consumption with experiential metrics:** Pair expenditure surveys with `FIES` indicators so distress spending does not disguise nutritional deterioration.
+
+:::
+
+## Reproducible repository structure
+
+The codebase (`Nigeria_household_survey`) is organised as a sequential 12-notebook pipeline producing publication-ready LaTeX tables and 300-DPI figures:
+
+| Module | Files | Role in Pipeline |
+|---|---|---|
+| **Data Harmonisation** | `notebooks/01` – `06` | Clean and standardise demographics, consumption, `FIES`/`rCSI`, shocks, PCA assets, tenure, credit, safety nets, and `EVI/NDVI` geospatial variables |
+| **Panel & Quality Audits** | `notebooks/07` – `08` | Merge `ghs_panel_waves1_5_full.parquet` (`24,242 × 104`), run integrity checks, and audit missingness |
+| **Econometrics & ML** | `notebooks/09` – `12` | Estimate `TWFE`, Mundlak `CRE`, Oaxaca-Blinder decompositions, out-of-wave ML targeting, and `IPAW` attrition robustness |
+| **Publication Outputs** | `outputs/figures` & `tables` | 300-DPI vector/PNG figures (`fig_11_1`–`fig_11_3`), 17 LaTeX/CSV tables, working paper, and analytical decision log |
+
+## Methodological boundaries
+
+- **Observational identification:** Within-household fixed effects control for time-invariant unobserved heterogeneity and aggregate wave shocks, but time-varying unobservables cannot be fully ruled out without experimental variation.
+- **Out-of-wave regime shifts:** Evaluating `Waves 1–4` models on `Wave 5` directly tests temporal generalisation across a major macroeconomic shock, demonstrating why regularized linear models and dynamic price triggers outperform rigid tree splits.
+- **Operational deployment:** Moving from survey validation to administrative social-registry scoring requires field verification of proxy variables and local cost-benefit calibration.

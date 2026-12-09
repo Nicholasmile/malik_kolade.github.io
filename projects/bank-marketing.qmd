@@ -1,0 +1,157 @@
+---
+title: "Bank Marketing: Who Is More Likely to Subscribe?"
+description: "A leakage-free customer-targeting and ranking study across 41,176 bank telemarketing records—achieving 0.800 ROC-AUC and 4.47× top-decile subscriber lift."
+date: 2026-11-15
+categories: [Machine Learning, Classification, Python, Decision Science]
+image: ../assets/ranking_value.png
+toc: true
+---
+
+::: {.actions}
+[Request Code & Notebook](../contact.qmd){.btn-primary-custom}
+[Explore All Case Studies](../projects.qmd){.btn-secondary-custom}
+:::
+
+<span class="tag">Classification</span> <span class="tag">Decision Science</span> <span class="tag">Class Imbalance</span> <span class="tag">Python</span> <span class="tag">Scikit-learn</span>
+
+::: {.feature-band}
+## Capacity-constrained customer ranking for outbound telemarketing
+
+Using exploratory analysis and leakage-free classification models across **41,176 deduplicated customer records** to identify who is most likely to subscribe to a term deposit—and concentrating **44.7% of all holdout subscribers** within the **top 10%** call queue (**4.47× lift** over random targeting).
+
+[Request Code & Notebook](../contact.qmd){.btn-primary-custom}
+[Explore All Case Studies](../projects.qmd){.btn-secondary-custom}
+:::
+
+::: {.stat-strip}
+::: {.stat}
+**41,176 records**
+<span>Deduplicated telemarketing interactions</span>
+:::
+::: {.stat}
+**0.800 ROC-AUC**
+<span>Holdout discrimination without call duration</span>
+:::
+::: {.stat}
+**4.47× lift**
+<span>Top-10% subscriber concentration vs. random</span>
+:::
+::: {.stat}
+**44.7% capture**
+<span>Holdout subscribers reached in top decile</span>
+:::
+:::
+
+<p class="metric-note">Evaluated once on a 20% stratified holdout test set using Balanced Logistic Regression (threshold = 0.64) trained without post-call duration.</p>
+
+## The business and analytical question
+
+During outbound telemarketing campaigns, a bank can contact thousands of customers, yet only **11.3%** eventually subscribe to a term deposit. Contacting the entire database wastes agent capacity and risks customer fatigue from repeated calls.
+
+The core decision problem behind this study is straightforward:
+
+> **Can the bank use information available before a call is placed to rank customers by subscription likelihood and focus limited agent capacity on higher-propensity prospects?**
+
+To ensure the model reflects real pre-call deployment conditions and avoids misleading offline scores, two methodological choices anchor the analysis:
+
+1. **Excluding post-call target leakage (`duration`):** Call length is strongly correlated with subscription because customers who agree to open a term deposit stay on the phone longer. Because `duration` is unknown before dialling, it was excluded entirely so the model relies solely on pre-call customer, campaign, and macroeconomic attributes.
+2. **Evaluating ranking value over raw accuracy:** With an `88.7%` negative class (`no`) and `11.3%` positive class (`yes`), a naive classifier predicting `"no"` for everyone achieves `88.7%` accuracy while finding zero subscribers. Model selection therefore prioritised **Recall, F1-score, ROC-AUC, PR-AUC, and top-decile lift**.
+
+## Leakage-free modelling workflow
+
+::: {.card-grid}
+::: {.info-card}
+### 1. Data hygiene & holdout isolation
+Removed 12 exact duplicates (`41,188 → 41,176` records) and carved out a strict **20% final holdout test set** before any preprocessing, splitting the remaining 80% into development training and validation sets.
+:::
+::: {.info-card}
+### 2. Leakage-free preprocessing & comparison
+Fit one-hot encoding and feature scaling exclusively on training folds, benchmarking 7 candidate classifiers—including Dummy, standard and balanced Logistic Regression, Decision Trees, and Random Forests.
+:::
+::: {.info-card}
+### 3. Threshold tuning & final evaluation
+Selected **Balanced Logistic Regression**, tuned the decision threshold to **0.64** on validation data for optimal F1-score, retrained on the full 80% development set, and evaluated once on the holdout test set.
+:::
+:::
+
+## Empirical findings & targeting performance
+
+::: {.panel-tabset}
+
+### 1. Exploratory Data Patterns
+Exploratory analysis across demographics, contact channel, and campaign history revealed sharp behavioural differences prior to modelling:
+
+- **Prior campaign engagement:** Customers contacted in a previous campaign subscribed at **~63.8%**, compared with **9.3%** among first-time prospects; those with a prior successful outcome (`poutcome = success`) converted at **~65.1%**.
+- **Contact fatigue & diminishing returns:** Subscription rates declined steadily from **~13.0%** on the first campaign contact down to **6.1%** after five or more contacts.
+- **Channel & segment differences:** Cellular outreach achieved **~14.7%** conversion versus **5.2%** for landline telephone. Students and retired customers recorded the highest conversion rates, though they represent smaller headcount segments than larger categories such as `admin.`, `blue-collar`, and `technician`.
+
+![Figure 1: Class imbalance in term-deposit subscriptions across the 41,176 deduplicated records (11.3% subscription rate).](../assets/target_distribution.png){width=100%}
+
+![Figure 2: Subscription rate across customer job categories.](../assets/subscription_rate_by_job.png){width=100%}
+
+![Figure 3: Diminishing subscription returns as campaign contact frequency increases.](../assets/subscription_rate_by_campaign_contacts.png){width=100%}
+
+### 2. Model Comparison & Holdout Results
+Across seven candidate classifiers compared on validation data, **Balanced Logistic Regression** delivered the strongest balance of subscriber recall and precision-recall discrimination, outperforming uncalibrated tree ensembles on minority-class recovery.
+
+![Figure 4: Validation Recall, F1-score, and PR-AUC across candidate classification models.](../assets/model_comparison.png){width=100%}
+
+After tuning the validation decision threshold to **0.64** and retraining on the full development set, final evaluation on the unseen 20% holdout test set (`8,236` customers) produced:
+
+| Holdout Metric | Score | Operational Meaning |
+|---|---:|---|
+| **ROC-AUC** | **0.800** | Strong overall ranking separation between subscribers and non-subscribers |
+| **PR-AUC** | **0.447** | Nearly 4× lift over the `0.113` positive-class baseline |
+| **Recall** | **0.605** | Captures **60.5%** (`561` of `928`) of all actual holdout subscribers |
+| **Precision** | **0.430** | `561` true subscribers out of `1,305` flagged prospects (`744` false positives) |
+| **F1-Score** | **0.502** | Balanced precision-recall harmonic mean at threshold `0.64` |
+| **Accuracy** | **0.865** | Overall classification correctness (`7,125` of `8,236` records) |
+
+![Figure 5: Holdout test confusion matrix for Balanced Logistic Regression at threshold 0.64 (TN = 6,564, FP = 744, FN = 367, TP = 561).](../assets/final_confusion_matrix.png){width=100%}
+
+### 3. Capacity-Constrained Customer Ranking
+Rather than treating the `0.64` cutoff as a rigid binary rule, sorting customers by model score lets the bank align outreach directly with daily call-center capacity:
+
+| Share of Customers Contacted | Precision | Subscribers Captured | Lift vs. Random |
+|---|---:|---:|---:|
+| **Top 10%** | **50.4%** | **44.7%** | **4.47×** |
+| **Top 20%** | **36.3%** | **64.4%** | **3.22×** |
+| **Top 30%** | **27.4%** | **73.1%** | **2.44×** |
+
+- **High-efficiency targeting:** Calling just the **top 10%** highest-scoring customers captures nearly **45% of all subscribers** in the test set while eliminating 90% of outbound call volume. Expanding to the **top 20%** captures nearly two-thirds (`64.4%`) of all conversions.
+
+![Figure 6: Trade-off between subscribers captured (%) and precision (%) across Top 10%, 20%, and 30% call-capacity tiers.](../assets/ranking_value.png){width=100%}
+
+### 4. Model Signals & Business Takeaways
+Inspecting the fitted logistic regression coefficients confirms that model rankings align closely with exploratory patterns:
+
+- **Strongest positive signals:** Campaign timing (`month_mar`, `month_aug`, `month_dec`), prior contact (`previously_contacted`), consumer price index (`cons.price.idx`), and prior campaign success (`poutcome_success`).
+- **Strongest negative signals:** Employment variation rate (`emp.var.rate`), landline contact (`contact_telephone`), and lower-converting campaign months (`month_may`, `month_jun`, `month_nov`).
+
+![Figure 7: Top positive and negative standardized signals in the fitted Balanced Logistic Regression model.](../assets/model_coefficients.png){width=100%}
+
+**Actionable recommendations for campaign teams:**
+
+1. **Prioritise warm campaign history:** Weight prior campaign contact and successful past outcomes heavily when building call queues.
+2. **Cap repeated outreach:** Limit follow-up attempts per customer to prevent diminishing conversion returns (`13.0% → 6.1%`) and agent burnout.
+3. **Prefer cellular channels:** Route outreach toward cellular contacts where conversion rates nearly triple landline performance (`14.7%` vs. `5.2%`).
+4. **Deploy as a ranking engine:** Use model scores to order daily call lists by available staffing rather than relying on a fixed binary cutoff.
+
+:::
+
+## Reproducible project structure
+
+The study (`bank-marketing-portfolio`) is structured as an end-to-end Python workflow exporting serialized validation metrics, threshold searches, ranking tables, and publication charts:
+
+| Module | Files | Role in Workflow |
+|---|---|---|
+| **Analysis Notebook** | `notebooks/bank_marketing_analysis.ipynb` | Data cleaning, EDA, train/validation/holdout splitting, model comparison, and threshold search |
+| **Exported Metrics** | `results/*.csv` | `validation_model_comparison.csv`, `threshold_search.csv`, `final_model_metrics.csv`, and `top_customer_ranking.csv` |
+| **Visual Figures** | `images/*.png` | Seven high-resolution EDA, validation, confusion-matrix, ranking, and coefficient charts |
+
+## Methodological boundaries & limitations
+
+- **Historical campaign window (2008–2010):** The UCI dataset reflects Portuguese retail banking campaigns conducted between 2008 and 2010; retraining on contemporary customer behaviour and interest-rate regimes is required before live deployment.
+- **Macroeconomic collinearity:** Macroeconomic covariates (`emp.var.rate`, `cons.price.idx`, `euribor3m`) co-move across time, so individual regression coefficients reflect predictive associations within the fitted model rather than isolated causal effects.
+- **Ranking scores vs. calibrated probabilities:** Because class weights (`balanced`) were applied to improve minority-class recall, the `0.64` decision score is optimal for **ranking and threshold selection** rather than representing an unadjusted physical probability.
+- **Dataset citation:** S. Moro, P. Cortez, and P. Rita (2014). *A Data-Driven Approach to Predict the Success of Bank Telemarketing*. Decision Support Systems, 62, 22–31.

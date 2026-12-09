@@ -1,0 +1,66 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "projects/*.qmd"
+    - "projects/*.ipynb"
+  resources:
+    - assets/**
+
+website:
+  site-url: "https://nicholasmile.github.io/malik_kolade.github.io/"
+  title: "Malik Kolade"
+  description: "Malik Ishola Kolade — Economics, Econometrics, Data Science, and Field Research."
+  favicon: assets/malik-ishola.jpg
+  open-graph: true
+  twitter-card: true
+  image: assets/malik-ishola.jpg
+  navbar:
+    background: light
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: projects.qmd
+        text: Case Studies
+      - href: research.qmd
+        text: Research
+      - href: articles.qmd
+        text: Writing
+      - href: about.qmd
+        text: About
+      - href: cv.qmd
+        text: CV
+    right:
+      - icon: github
+        href: https://github.com/Nicholasmile
+        aria-label: GitHub profile
+      - icon: envelope
+        href: mailto:theonlykolademalik@gmail.com
+        aria-label: Email Malik
+page-footer:
+    left: "© 2026 Malik Ishola Kolade · Lagos, Nigeria"
+    right: "[Contact](/contact.qmd) · [GitHub](https://github.com/Nicholasmile)"
+    search: true
+    back-to-top-navigation: true
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: false
+    page-layout: full
+    smooth-scroll: true
+    link-external-newwindow: true
+    code-fold: true
+    code-copy: true
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+execute:
+  freeze: auto

@@ -1,0 +1,54 @@
+﻿---
+title: "Writing"
+description: "Essays, empirical notes, and accessible explainers on economics, econometrics, and data science by Malik Ishola Kolade."
+---
+
+<p class="section-intro">I write long-form essays and technical explainers that translate econometric concepts, Nigerian macroeconomic data, and practical data-science workflows into clear, accessible language.</p>
+
+## Featured Themes & Series
+
+::: {.card-grid}
+::: {.info-card}
+### Empirical Economics Commentary
+Long-form analyses examining household welfare, inflation dynamics, food security, and public policy trade-offs using Nigerian and cross-country macroeconomic evidence.
+:::
+
+::: {.info-card}
+### Applied Methods & Data Hygiene
+Practical notes on leakage-free machine learning, panel data harmonisation, missing-value discipline, and avoiding common pitfalls in empirical modelling.
+:::
+
+::: {.info-card}
+### Learning & Career Reflections
+Candid writing on transitioning from Economics and Excel into Python programming, building quantitative intuition from first principles, and mentoring early-career researchers.
+:::
+:::
+
+## Selected Pieces & Notes
+
+::: {.project-card}
+<span class="tag">CAREER & QUANTITATIVE LEARNING</span>
+
+### The Humility of Starting Over
+A reflection on moving from Economics and spreadsheet workflows into Python and machine learning—treating syntax drills like mathematical problem sets and embracing beginner discomfort to build lasting technical fluency.
+:::
+
+::: {.project-card}
+<span class="tag">EMPIRICAL POLICY NOTE</span>
+
+### Why Expenditure Alone Can Mask Household Crisis Distress
+Insights from five waves of Nigeria’s General Household Survey–Panel showing how distress medical and food outlays can inflate measured spending even while experiential food security (`FIES`) deteriorates.
+
+[Explore the underlying GHS-Panel study →](projects/ghs-panel.qmd){.project-link}
+:::
+
+::: {.feature-band}
+## Follow & Connect
+
+New essays and empirical walkthroughs are shared alongside code repositories on GitHub and professional updates on LinkedIn.
+
+::: {.actions}
+[Explore Case Studies](projects.qmd){.btn-primary-custom}
+[Get in Touch](contact.qmd){.btn-secondary-custom}
+:::
+:::

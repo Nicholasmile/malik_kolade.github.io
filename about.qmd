@@ -1,0 +1,75 @@
+---
+title: "About"
+description: "The story, field experience, and analytical approach of Malik Ishola Kolade — Economics graduate, Field Researcher, and Data Scientist."
+---
+
+::: {.about-split}
+::: {.about-narrative}
+<p class="section-intro">I’m <strong>Malik Ishola Kolade</strong>—an Economics graduate, Field Researcher, and Data Scientist based in Lagos. I help turn messy real-world data and slow manual processes into clear, trustworthy evidence that people can actually use.</p>
+
+## My Story: From Economic Questions to Practical Data Systems
+
+My interest in data began with a simple curiosity about how everyday decisions—made by households, small businesses, and policymakers—add up to larger economic outcomes. That curiosity led me to study **Economics at Lagos State University (LASU)**, where I graduated with Second-Class Honours. Studying econometrics, mathematical economics, and public policy taught me how to ask disciplined questions, test assumptions against real evidence, and separate genuine cause-and-effect from surface-level coincidence.
+
+However, as I helped fellow students with empirical research and worked with daily retail records, I kept running into the same bottleneck: good ideas often stall because the underlying data is scattered, inconsistent, or trapped in slow manual spreadsheets. To bridge that gap between economic thinking and modern software tools, I expanded into **Computer Science and Data Analytics at the University of the People (UoPeople)**, complemented by hands-on technical training and fellowships with **TS Academy**, the **Aspire Leaders Program**, and the **Government Analytics Fellowship**.
+
+Today, my work sits right where those two worlds meet—combining the statistical rigour of an economist with the practical programming, automation, and machine-learning skills of a data scientist.
+
+## Seeing Data From Both Sides: Field & Code
+
+One thing that shapes how I work with data is that I don’t only see it as clean rows and columns on a laptop screen—I also collect it in person.
+
+Working as a **Field Researcher** on a water-access and quality project across Lagos State, I conduct structured household and water-vendor interviews as well as neighbourhood infrastructure surveys across both high-income and low-to-middle-income communities. Being out in the field teaches you things no textbook covers: how respondent fatigue affects answers, why clear questionnaire wording matters, and how small local details explain unexpected numbers in a dataset. When I sit down to clean multi-wave national surveys like Nigeria’s General Household Survey–Panel (`GHS-Panel`) or build automated data pipelines in Python, that ground-level perspective guides how I audit and validate every variable.
+:::
+
+::: {.about-photo-card}
+<img src="assets/malik-about.jpg" alt="Malik Ishola Kolade" loading="eager">
+<div class="about-photo-caption">
+<strong>LAGOS · FIELD & RESEARCH</strong>
+Combining primary survey collection with reproducible econometrics and Python data engineering.
+</div>
+:::
+:::
+
+## How I Approach Problems
+
+::: {.card-grid}
+::: {.info-card}
+### 1. Start with the human decision
+Before writing a line of code or choosing a model, I clarify what problem needs solving, what real-world limits exist (such as budget caps or staff capacity), and who will use the output.
+:::
+
+::: {.info-card}
+### 2. Keep the data honest
+A sophisticated model cannot rescue flawed data. I document where figures come from, preserve missing values transparently instead of hiding them, and test models on unseen data so results hold up in practice.
+:::
+
+::: {.info-card}
+### 3. Build tools people can maintain
+Analysis creates lasting value when others can understand and reuse it. I organise my work into clean Python scripts, interactive apps, and plain-language documentation rather than fragile "black boxes."
+:::
+:::
+
+## Experience & Practical Impact
+
+Outside of personal coding and research projects, much of my background comes from simplifying quantitative work for organisations, teams, and students:
+
+- **Primary Field Research (Lagos State):** Conducting structured household and vendor interviews and neighbourhood water-access surveys across diverse communities, enforcing live questionnaire checks and field data-quality standards.
+- **Operational Process Improvement (ALFA STORE):** Managing daily sales, inventory, and cost records—and building a digital costing and reconciliation tool that cut repetitive manual calculation time by roughly **80%**.
+- **Research & Academic Mentorship (LASU & Afkindemy):** Guiding **25+ undergraduate research projects** from topic framing and credible data sourcing through econometric estimation and plain-English interpretation, alongside tutoring students via **Afkindemy** in Mathematics, Economics, and structured exam preparation.
+- **Student Governance & Peer Teaching:** Representing **170+ students** in academic and welfare governance at LASU and leading peer tutorials designed to make quantitative methods and Excel approachable for beginners.
+
+## What I’m Looking For Next
+
+I am open to opportunities across **Data Science, Quantitative Research, Business Analytics, and Policy Analytics**—particularly roles where I can contribute to data engineering, econometric or statistical modelling, predictive analytics, and evidence-driven decision-making.
+
+::: {.feature-band}
+## Let’s Connect
+
+Whether you are hiring for an analytical role, collaborating on empirical research, or looking to turn a manual data workflow into a reliable system, I would be glad to hear from you.
+
+::: {.actions}
+[Get in Touch](contact.qmd){.btn-primary-custom}
+[Explore Case Studies](projects.qmd){.btn-secondary-custom}
+:::
+:::

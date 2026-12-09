@@ -1,0 +1,116 @@
+---
+title: ""
+description: "Malik Ishola Kolade — Economics graduate, Field Researcher, and Data Scientist combining econometrics, machine learning, and reproducible data engineering."
+---
+
+::: {.editorial-hero}
+::: {.hero-main}
+<div class="status-pill"><span class="status-dot"></span> OPEN TO DATA SCIENCE & QUANTITATIVE RESEARCH ROLES</div>
+
+# Economics, *field reality,* and reproducible data systems.
+
+<p class="editorial-lead">I’m <strong>Malik Ishola Kolade</strong>—an Economics graduate, Field Researcher, and Data Scientist based in Lagos. I combine econometric causal inference, machine learning, and Python data engineering to turn messy datasets and manual workflows into trustworthy decisions.</p>
+
+::: {.actions}
+[Explore Case Studies](projects.qmd){.btn-primary-custom}
+[Download CV (PDF)](assets/Malik_Kolade_CV.pdf){.btn-secondary-custom download="Malik_Kolade_CV.pdf"}
+:::
+:::
+
+::: {.dossier-card}
+<div class="dossier-photo-wrap">
+<img src="assets/malik-ishola.jpg" alt="Malik Ishola Kolade" loading="eager">
+</div>
+
+<div class="dossier-row"><span>BASE</span><span>Lagos, Nigeria</span></div>
+<div class="dossier-row"><span>ECONOMICS</span><span>BSc (Hons), LASU</span></div>
+<div class="dossier-row"><span>COMPUTING</span><span>CS & Data Analytics, UoPeople</span></div>
+<div class="dossier-row"><span>CURRENT</span><span>Field Researcher & Data Scientist</span></div>
+:::
+:::
+
+::: {.bento-metrics}
+::: {.metric-box}
+<span class="num">24,242</span>
+<span class="lbl">Harmonised household-wave records across 5 waves of Nigeria's GHS-Panel</span>
+:::
+::: {.metric-box}
+<span class="num">81.7%</span>
+<span class="lbl">Out-of-wave Wave 5 targeting precision under a Top-10% budget cap</span>
+:::
+::: {.metric-box}
+<span class="num">4.47×</span>
+<span class="lbl">Top-decile subscriber lift on 41,176 bank marketing records</span>
+:::
+::: {.metric-box}
+<span class="num">~80%</span>
+<span class="lbl">Reduction in manual retail costing & reconciliation calculation time*</span>
+:::
+:::
+
+<p class="metric-note">*Operational metric reported in CV; empirical and model metrics reflect validated survey and holdout test evaluations.</p>
+
+## Selected Case Studies
+
+::: {.bento-featured}
+::: {.project-card .flagship-card}
+<span class="tag">FLAGSHIP · PANEL ECONOMETRICS & ML</span>
+
+### Nigeria GHS-Panel (2010–2024): Welfare Dynamics & ML Targeting
+Merged **519 raw LSMS-ISA survey files** across five waves (`8,584` unique households) to track 14-year real consumption (`−31.8%`), decompose the 2023/24 food-security surge (`86.0%` macroeconomic regime shift via Oaxaca-Blinder), estimate within-household `TWFE` resilience buffers, and benchmark out-of-wave Proxy Means Testing.
+
+[Examine full econometric & ML study →](projects/ghs-panel.qmd){.project-link}
+:::
+
+::: {.bento-stack}
+::: {.project-card}
+<span class="tag">CLASSIFICATION · DECISION SCIENCE</span>
+
+### Smarter Bank Campaign Targeting
+Built a leakage-free classification and ranking pipeline concentrating ~45% of all term-deposit subscribers within the top 10% call list (`0.800` ROC-AUC).
+
+[Read case study →](projects/bank-marketing.qmd){.project-link}
+:::
+
+::: {.project-card}
+<span class="tag">PYTHON ENGINEERING · STREAMLIT</span>
+
+### Economic Data Pipeline & Research Platform
+Engineered a decoupled Python backend and Streamlit workspace for querying World Bank indicators, auditing coverage, and exporting citation-ready datasets.
+
+[Read case study →](projects/economic-data-pipeline.qmd){.project-link}
+:::
+:::
+:::
+
+## How I Work
+
+::: {.card-grid}
+::: {.info-card}
+### Primary & Secondary Data Fluency
+From conducting household and water-vendor interviews across Lagos State to harmonising multi-wave national surveys, I understand how data is generated on the ground before it ever enters a DataFrame.
+:::
+
+::: {.info-card}
+### Causal Rigour + Predictive Power
+I pair econometric identification (`TWFE`, `CRE`, decompositions) with leakage-free machine learning evaluated on real operational constraints like budget caps and call capacity.
+:::
+
+::: {.info-card}
+### Maintainable Engineering
+I replace fragile spreadsheets with modular Python pipelines, transparent missingness rules, automated validation tests, and plain-language documentation teams can actually run.
+:::
+:::
+
+::: {.feature-band}
+## Technical Stack & Training
+
+**Languages & Econometrics:** Python (`Pandas`, `NumPy`, `SciPy`, `Statsmodels`, `Scikit-learn`) · SQL / MySQL · R · Stata · EViews · Excel  
+**Engineering & Reporting:** Streamlit · Quarto · Git & GitHub · LaTeX · Reproducible Parquet Pipelines  
+**Education & Fellowships:** BSc Economics (LASU) · CS & Data Analytics (UoPeople) · TS Academy · Aspire Leaders Fellow · Government Analytics Fellow
+
+::: {.actions}
+[Start a Conversation](contact.qmd){.btn-primary-custom}
+[View Complete CV](cv.qmd){.btn-secondary-custom}
+:::
+:::

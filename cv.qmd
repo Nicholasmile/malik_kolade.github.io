@@ -1,0 +1,81 @@
+---
+title: "CV"
+description: "Curriculum Vitae of Malik Ishola Kolade — Economics, Data Science, Econometrics, and Quantitative Research."
+---
+
+## Malik Ishola Kolade
+
+**First-Class Economics Graduate · Data Scientist · Quantitative Researcher**
+
+Lagos, Nigeria · [Email](mailto:theonlykolademalik@gmail.com) · [GitHub](https://github.com/Nicholasmile)
+
+[Download Full CV (PDF)](assets/Malik_Kolade_CV.pdf){.btn-primary-custom download="Malik_Kolade_CV.pdf"}
+
+---
+
+## Executive Profile
+
+First-Class Economics graduate (4.35 / 5.00 CGPA) combining longitudinal econometrics, machine learning, and Python data engineering to solve business, policy, and research problems. Experienced in harmonising multi-wave household surveys, building reproducible data pipelines, automating operational reconciliation workflows, and mentoring quantitative researchers.
+
+## Education & Academic Programs
+
+**BSc (Hons) Economics · Lagos State University (LASU)**  
+*2021 – 2025 · First-Class Honours (CGPA: 4.35 / 5.00)*  
+Coursework in econometrics, mathematical economics, macroeconomics, microeconomics, public finance, and quantitative research methods.
+
+**Computer Science & Data Analytics · University of the People (UoP)**  
+*2026 – Present*  
+Formal coursework in computer science, programming, database systems, and applied data analytics (including IBM Data Analytics modules).
+
+## Fellowships & Certifications
+
+- **Applied Data Science Training — TS Academy** *(2026 – Present)*  
+  Hands-on training in Python, Pandas, NumPy, SQL, statistical modelling, machine learning workflows, and reproducible data pipelines.
+- **Aspire Leaders Program (ALP) — Aspire Institute** *(2026)*  
+  Completed the 6-week global leadership, executive communication, and analytical problem-solving programme.
+- **Data Analytics & Visualisation — 3 Million Technical Talents (3MTT)** *(2026)*  
+  Applied training in data cleaning, exploratory analysis, and visual storytelling.
+- **Government Analytics Fellowship** *(2026)*  
+  Empirical and quantitative methods for public-sector data analysis and policy evaluation.
+
+## Experience
+
+### Sales and Records Assistant · ALFA STORE
+**2021 – 2026 · Seasonal**
+
+- Maintained sales, collections, returns, inventory quantity, and cost records for daily reconciliation.
+- Developed a digital costing and reconciliation tool, reducing manual calculation time by approximately **80%**.
+- Supported customer transactions, stock tracking, and day-to-day operational problem-solving.
+
+### University Leadership & Quantitative Research Support · Lagos State University
+**2021 – 2025**
+
+- Supported **25+ undergraduate research projects** across research design, credible data sourcing, dataset cleaning, econometric estimation, and interpretation.
+- Represented **170+ students** in faculty academic and welfare governance.
+- Organised **15+ peer tutorials** per semester in quantitative methods and Excel, and supported academic orientation programmes.
+
+### Academic Mentor and Tutor · Afkindemy
+**2019 – Present**
+
+- Mentor 10+ students annually through university admission preparation and structured academic planning.
+- Teach Mathematics, Economics, Government, and quantitative coursework.
+- Guided 20+ students into competitive federal university programmes and supported 15+ students in achieving UTME/JAMB scores above 250.
+
+### Teacher and Academic Mentor · Private Education
+**2019 – 2022**
+
+- Managed a class of 25 pupils and adapted instruction to varied learning paces.
+- Monitored academic progress and delivered structured feedback and targeted support.
+
+## Selected Case Studies
+
+- [Nigeria GHS-Panel (2010–2024): Welfare Dynamics & ML Targeting](projects/ghs-panel.qmd) — Harmonised 519 survey files across 5 waves (`24,242` observations) to model inflation shocks via `TWFE`/`CRE` and achieve `81.7%` out-of-wave targeting precision.
+- [Bank Marketing: Smarter Campaign Targeting](projects/bank-marketing.qmd) — Built a leakage-free classification and customer-ranking pipeline achieving `0.800` ROC-AUC and `4.47×` top-decile lift.
+- [Economic Data Pipeline & Research Platform](projects/economic-data-pipeline.qmd) — Engineered a decoupled Python and Streamlit application for World Bank data retrieval, validation, checksum caching, and citation-ready exports.
+- [Research Experience & Toolkit](research.qmd) — Overview of empirical research assistance, data sourcing, and econometric workflows.
+
+## Technical & Analytical Skills
+
+- **Programming & Data Science:** Python (`Pandas`, `NumPy`, `SciPy`, `Statsmodels`, `Scikit-learn`, `Matplotlib`), SQL / MySQL, Streamlit, Quarto, Git & GitHub, LaTeX
+- **Econometrics & Statistics:** Stata, EViews, R, Excel, Panel Data (`TWFE`, `CRE`), Time-Series Analysis, Survey Weighting, Decomposition Methods
+- **Research & Operations:** Longitudinal Data Harmonisation, Data Validation & Auditing, Literature Synthesis, Technical Documentation, Mentorship

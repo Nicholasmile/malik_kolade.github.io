@@ -1,0 +1,15 @@
+---
+title: "Projects"
+description: "Data science, econometrics, machine learning, and research engineering case studies."
+listing:
+  contents:
+    - "projects/*.qmd"
+    - "projects/*.ipynb"
+  type: grid
+  grid-columns: 3
+  sort: "date desc"
+  categories: true
+  fields: [image, title, description, categories, date]
+---
+
+<p class="section-intro">Selected case studies in econometrics, machine learning, and reproducible research engineering. Use the category filters to sort by method or domain.</p>
