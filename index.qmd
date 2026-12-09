@@ -8,7 +8,7 @@ description: "Malik Kolade — Economist, Field Researcher, and Data Scientist a
 
 # Economics, *field reality,* and reproducible data systems.
 
-<p class="editorial-lead">I’m <strong>Malik Ishola Kolade</strong>—I am an Economics graduate, Field Researcher, and an Aspiring Data Scientist, combining econometric methods, causal inference, machine learning, and Python data engineering to transform complex datasets and manual workflows into reliable insights and actionable decisions.</p>
+<p class="editorial-lead">I’m <strong>Malik Kolade</strong>—I am an Economics graduate, Field Researcher, and an Aspiring Data Scientist, combining econometric methods, causal inference, machine learning, and Python data engineering to transform complex datasets and manual workflows into reliable insights and actionable decisions.</p>
 
 ::: {.actions}
 [Explore Case Studies](projects.qmd){.btn-primary-custom}

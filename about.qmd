@@ -5,7 +5,7 @@ description: "The story, field experience, and analytical approach of Malik Kola
 
 ::: {.about-split}
 ::: {.about-narrative}
-<p class="section-intro">I’m <strong>Malik Ishola Kolade</strong>—an Economics graduate, Field Researcher, and Data Scientist. I help turn messy real-world data and slow manual processes into clear, trustworthy evidence that people can actually use.</p>
+<p class="section-intro">I’m <strong> Malik Kolade</strong>—an Economics graduate, Field Researcher, and Data Scientist. I help turn messy real-world data and slow manual processes into clear, trustworthy evidence that people can actually use.</p>
 
 ## My Story: From Economic Questions to Practical Data Systems
 
