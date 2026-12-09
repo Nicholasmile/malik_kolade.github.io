@@ -1,11 +1,11 @@
 ---
 title: "CV"
-description: "Curriculum Vitae of Malik Ishola Kolade — Economics, Data Science, Econometrics, and Quantitative Research."
+description: "Curriculum Vitae of Malik Kolade — Economics, Data Science, Econometrics, and Quantitative Research."
 ---
 
 ## Malik Ishola Kolade
 
-**First-Class Economics Graduate · Data Scientist · Quantitative Researcher**
+**Economics Graduate · Data Scientist · Quantitative Researcher**
 
 Lagos, Nigeria · [Email](mailto:theonlykolademalik@gmail.com) · [GitHub](https://github.com/Nicholasmile)
 
@@ -15,7 +15,14 @@ Lagos, Nigeria · [Email](mailto:theonlykolademalik@gmail.com) · [GitHub](https
 
 ## Executive Profile
 
-First-Class Economics graduate (4.35 / 5.00 CGPA) combining longitudinal econometrics, machine learning, and Python data engineering to solve business, policy, and research problems. Experienced in harmonising multi-wave household surveys, building reproducible data pipelines, automating operational reconciliation workflows, and mentoring quantitative researchers.
+### Field Researcher · Water Access & Quality Survey (Lagos State)
+**October 2026 – Present**
+
+- Conduct structured household and water-vendor interviews alongside neighbourhood water-access and quality surveys across both high-income and low-to-middle-income communities in Lagos State.
+- Enforce questionnaire accuracy, respondent verification, and field-level data quality controls during live data collection.
+- Apply ground-level survey experience directly to secondary household panel harmonisation and data-cleaning workflows.
+
+Economics graduate combining longitudinal econometrics, machine learning, and Python data engineering to solve business, policy, and research problems. Experienced in harmonising multi-wave household surveys, building reproducible data pipelines, automating operational reconciliation workflows, and mentoring quantitative researchers.
 
 ## Education & Academic Programs
 
