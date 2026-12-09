@@ -1,7 +1,7 @@
 ---
 title: ""
-description: "Malik Kolade — Economist, Field Researcher, and Data Scientist applying econometrics, machine learning, and Python data engineering to real-world research and decision-making."---
-
+description: "Malik Kolade — Economist, Field Researcher, and Data Scientist applying econometrics, machine learning, and Python data engineering to real-world research and decision-making."
+---
 ::: {.editorial-hero}
 ::: {.hero-main}
 <div class="status-pill"><span class="status-dot"></span> OPEN TO DATA SCIENCE & QUANTITATIVE RESEARCH ROLES</div>

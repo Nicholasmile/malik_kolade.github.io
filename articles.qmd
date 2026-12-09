@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Writing"
 description: "Essays, empirical notes, and accessible explainers on economics, econometrics, and data science by Malik Kolade."
 ---

@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Research"
 description: "Primary field research, longitudinal household econometrics, and reproducible empirical workflows by Malik Kolade."
 ---
