@@ -12,4 +12,4 @@ listing:
   fields: [image, title, description, categories, date]
 ---
 
-<p class="section-intro">Selected case studies in econometrics, machine learning, and reproducible research engineering. Use the category filters to sort by method or domain.</p>
+<p class="section-intro">A selection of applied projects spanning econometric analysis, machine learning, and data engineering. Each case study demonstrates my approach to transforming raw data into reproducible analysis, meaningful insights, and practical solutions. Explore projects by method or domain.</p>

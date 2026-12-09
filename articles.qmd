@@ -1,9 +1,9 @@
 ﻿---
 title: "Writing"
-description: "Essays, empirical notes, and accessible explainers on economics, econometrics, and data science by Malik Ishola Kolade."
+description: "Essays, empirical notes, and accessible explainers on economics, econometrics, and data science by Malik Kolade."
 ---
 
-<p class="section-intro">I write long-form essays and technical explainers that translate econometric concepts, Nigerian macroeconomic data, and practical data-science workflows into clear, accessible language.</p>
+<p class="section-intro">I also write long-form essays and technical explainers, making complex econometric concepts, Nigerian macroeconomic developments, and practical data-science workflows accessible through clear, evidence-driven writing.</p>
 
 ## Featured Themes & Series
 

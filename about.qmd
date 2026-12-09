@@ -1,23 +1,23 @@
 ---
 title: "About"
-description: "The story, field experience, and analytical approach of Malik Ishola Kolade — Economics graduate, Field Researcher, and Data Scientist."
+description: "The story, field experience, and analytical approach of Malik Kolade. Economics graduate, Field Researcher, and Data Scientist."
 ---
 
 ::: {.about-split}
 ::: {.about-narrative}
-<p class="section-intro">I’m <strong>Malik Ishola Kolade</strong>—an Economics graduate, Field Researcher, and Data Scientist based in Lagos. I help turn messy real-world data and slow manual processes into clear, trustworthy evidence that people can actually use.</p>
+<p class="section-intro">I’m <strong>Malik Ishola Kolade</strong>—an Economics graduate, Field Researcher, and Data Scientist. I help turn messy real-world data and slow manual processes into clear, trustworthy evidence that people can actually use.</p>
 
 ## My Story: From Economic Questions to Practical Data Systems
 
-My interest in data began with a simple curiosity about how everyday decisions—made by households, small businesses, and policymakers—add up to larger economic outcomes. That curiosity led me to study **Economics at Lagos State University (LASU)**, where I graduated with Second-Class Honours. Studying econometrics, mathematical economics, and public policy taught me how to ask disciplined questions, test assumptions against real evidence, and separate genuine cause-and-effect from surface-level coincidence.
+My interest in data began with a simple curiosity about how everyday decisions—made by households, small businesses, and policymakers (add up to larger economic outcomes). That curiosity led me to study **Economics at Lagos State University (LASU)**, where I graduated with Second-Class Honours. Studying econometrics, mathematical economics, and public policy taught me how to ask disciplined questions, test assumptions against real evidence, and separate genuine cause-and-effect from surface-level coincidence.
 
 However, as I helped fellow students with empirical research and worked with daily retail records, I kept running into the same bottleneck: good ideas often stall because the underlying data is scattered, inconsistent, or trapped in slow manual spreadsheets. To bridge that gap between economic thinking and modern software tools, I expanded into **Computer Science and Data Analytics at the University of the People (UoPeople)**, complemented by hands-on technical training and fellowships with **TS Academy**, the **Aspire Leaders Program**, and the **Government Analytics Fellowship**.
 
-Today, my work sits right where those two worlds meet—combining the statistical rigour of an economist with the practical programming, automation, and machine-learning skills of a data scientist.
+Today, my work sits at the intersection of these two disciplines, combining the statistical rigour of an economist with the programming, automation, and machine-learning capabilities of a data scientist.
 
 ## Seeing Data From Both Sides: Field & Code
 
-One thing that shapes how I work with data is that I don’t only see it as clean rows and columns on a laptop screen—I also collect it in person.
+One aspect of my analytical approach is my appreciation of data beyond digital datasets. I have experience collecting information firsthand through field research, giving me a practical understanding of how data is generated, the conditions surrounding its collection, and the context required for meaningful interpretation.
 
 Working as a **Field Researcher** on a water-access and quality project across Lagos State, I conduct structured household and water-vendor interviews as well as neighbourhood infrastructure surveys across both high-income and low-to-middle-income communities. Being out in the field teaches you things no textbook covers: how respondent fatigue affects answers, why clear questionnaire wording matters, and how small local details explain unexpected numbers in a dataset. When I sit down to clean multi-wave national surveys like Nigeria’s General Household Survey–Panel (`GHS-Panel`) or build automated data pipelines in Python, that ground-level perspective guides how I audit and validate every variable.
 :::

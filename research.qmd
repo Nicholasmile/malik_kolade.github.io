@@ -1,10 +1,9 @@
 ﻿---
 title: "Research"
-description: "Primary field research, longitudinal household econometrics, and reproducible empirical workflows by Malik Ishola Kolade."
+description: "Primary field research, longitudinal household econometrics, and reproducible empirical workflows by Malik Kolade."
 ---
 
-<p class="section-intro">My research spans <strong>primary household survey execution</strong> in Lagos State and <strong>longitudinal panel econometrics</strong>—connecting ground-level data collection with causal inference and out-of-wave machine learning.</p>
-
+<p class="section-intro">My research bridges primary field data collection and advanced quantitative analysis, spanning household surveys in Lagos State, longitudinal panel econometrics, causal inference, and machine learning for out-of-wave prediction.</p>
 ## Core Research Domains
 
 ::: {.card-grid}

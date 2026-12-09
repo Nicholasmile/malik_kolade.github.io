@@ -1,6 +1,6 @@
 ---
 title: "Contact"
-description: "Get in touch with Malik Ishola Kolade regarding Data Science, Quantitative Research, Business Analytics, or collaboration opportunities."
+description: "Get in touch with Malik Kolade regarding Data Science, Quantitative Research, Business Analytics, or collaboration opportunities."
 ---
 
 <p class="section-intro">Available for <strong>Data Science, Quantitative Research, Business Analytics, and Policy Analytics</strong> roles, as well as empirical research collaborations and data-workflow consulting.</p>

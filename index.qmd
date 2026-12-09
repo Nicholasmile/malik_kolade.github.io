@@ -1,7 +1,6 @@
 ---
 title: ""
-description: "Malik Ishola Kolade — Economics graduate, Field Researcher, and Data Scientist combining econometrics, machine learning, and reproducible data engineering."
----
+description: "Malik Kolade — Economist, Field Researcher, and Data Scientist applying econometrics, machine learning, and Python data engineering to real-world research and decision-making."---
 
 ::: {.editorial-hero}
 ::: {.hero-main}
@@ -9,7 +8,7 @@ description: "Malik Ishola Kolade — Economics graduate, Field Researcher, and 
 
 # Economics, *field reality,* and reproducible data systems.
 
-<p class="editorial-lead">I’m <strong>Malik Ishola Kolade</strong>—an Economics graduate, Field Researcher, and Data Scientist based in Lagos. I combine econometric causal inference, machine learning, and Python data engineering to turn messy datasets and manual workflows into trustworthy decisions.</p>
+<p class="editorial-lead">I’m <strong>Malik Ishola Kolade</strong>—I am an Economics graduate, Field Researcher, and an Aspiring Data Scientist, combining econometric methods, causal inference, machine learning, and Python data engineering to transform complex datasets and manual workflows into reliable insights and actionable decisions.</p>
 
 ::: {.actions}
 [Explore Case Studies](projects.qmd){.btn-primary-custom}
