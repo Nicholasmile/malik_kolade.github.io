@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Economic Research Data Platform"
 description: "A browser-based research workspace and decoupled Python data service for querying World Bank Development Indicators, auditing coverage, validating caches with checksums, and exporting citation-ready datasets."
 date: 2026-10-20
@@ -15,7 +15,7 @@ toc: true
 ::: {.stat-strip}
 ::: {.stat}
 **World Bank API**
-<span>Annual WDI (Source 2) Â· 1960â€“Present</span>
+<span>Annual WDI (Source 2) · 1960–Present</span>
 :::
 ::: {.stat}
 **24-Hr Cache**
@@ -31,7 +31,7 @@ toc: true
 :::
 :::
 
-<p class="metric-note">Requires no API key, paid service, user account, or external databaseâ€”built for students, economists, and empirical analysts.</p>
+<p class="metric-note">Requires no API key, paid service, user account, or external database—built for students, economists, and empirical analysts.</p>
 
 ## The research engineering problem
 
@@ -43,31 +43,32 @@ The **Economic Research Data Platform** replaces ad-hoc manual downloads with a 
 
 ::: {.storyboard-grid}
 ::: {.storyboard-card}
-<img src="../assets/opening.jpg" alt="Introducing Economic Data Pipeline â€” Python-powered, research-focused">
-<div class="storyboard-caption">01 Â· Platform Overview</div>
+<img src="../assets/opening.jpg" alt="Introducing Economic Data Pipeline — Python-powered, research-focused">
+<div class="storyboard-caption">01 · Platform Overview</div>
 :::
 
 ::: {.storyboard-card}
-<img src="../assets/frame-00-at-8.7s.jpg" alt="Streamlit research workspace start screen">
-<div class="storyboard-caption">02 Â· Catalogue & Presets</div>
+<img src="../assets/frame-00-at-8.7s.png" alt="Streamlit research workspace start screen">
+<div class="storyboard-caption">02 · Catalogue & Presets</div>
 :::
 
 ::: {.storyboard-card}
 <img src="../assets/dashboard.jpg" alt="Genuine Streamlit interface showing Nigeria GDP growth, inflation, and unemployment">
-<div class="storyboard-caption">03 Â· Interactive Tables & Charts</div>
+<div class="storyboard-caption">03 · Interactive Tables & Charts</div>
 :::
 
 ::: {.storyboard-card}
-<img src="../assets/closing.jpg" alt="From Data to Insight â€” github.com/Nicholasmile/economic-data-pipeline">
-<div class="storyboard-caption">04 Â· Citation-Ready Exports</div>
+<img src="../assets/closing.jpg" alt="From Data to Insight — github.com/Nicholasmile/economic-data-pipeline">
+<div class="storyboard-caption">04 · Citation-Ready Exports</div>
 :::
 :::
 
 <!-- Optional: If you also copy your MP4 walkthrough video into assets/, uncomment below -->
+<!--
 <video controls playsinline preload="metadata" style="width: 100%; max-height: 540px; border-radius: 12px; border: 1px solid var(--line); background: #0b2220; margin-bottom: 1.5rem;">
   <source src="../assets/economic_platform_demo.mp4" type="video/mp4">
-  Your browser does not support embedded video.
 </video>
+-->
 
 ## System architecture & design principles
 
@@ -78,7 +79,7 @@ The **Economic Research Data Platform** replaces ad-hoc manual downloads with a 
 :::
 ::: {.info-card}
 ### 2. Fragment-Isolated Streamlit UI
-`app.py` separates the query builder and result views into independent Streamlit fragmentsâ€”changing selections or switching tabs never triggers redundant API calls, chart rebuilds, or workbook regeneration.
+`app.py` separates the query builder and result views into independent Streamlit fragments—changing selections or switching tabs never triggers redundant API calls, chart rebuilds, or workbook regeneration.
 :::
 ::: {.info-card}
 ### 3. Epistemic & Provenance Discipline
@@ -93,7 +94,7 @@ Missing economic observations are **never filled, interpolated, or replaced by z
 ### 1. Researcher Workflow & Workspace
 The interface guides users from catalogue discovery to documented dataset export in five structured steps:
 
-1. **Catalogue Loading:** Fetches dynamic country and World Development Indicators (`Source 2`) cataloguesâ€”excluding regional/income aggregatesâ€”and reuses validated caches on subsequent sessions.
+1. **Catalogue Loading:** Fetches dynamic country and World Development Indicators (`Source 2`) catalogues—excluding regional/income aggregates—and reuses validated caches on subsequent sessions.
 2. **Presets & Indicator Search:** Offers quick-start research presets (**Growth & Inflation**, **Employment**, **Trade & Investment**) alongside search by indicator name, code, or definition (up to `10` indicators per build).
 3. **Country & Horizon Selection:** Supports multi-country comparisons (up to `5` countries) from `1960` to the current year, with period shortcuts for the **last 10 completed calendar years** and **since 2000**.
 4. **Five-Tab Interactive Inspection:**
@@ -112,7 +113,7 @@ To balance speed with strict empirical reproducibility, caching and legacy archi
 | **Cache TTL & Identity** | Valid for **24 hours**, keyed by API URL, source ID, country, indicator, start year, and end year |
 | **Schema & Checksum Checks** | Stores schema version, timestamp, and checksum; validates country/indicator identity, year bounds, unique years, finite numbers, and metadata |
 | **Atomic Writes & Corruption** | Replaces cache files atomically; corrupt or invalid cache files are ignored, and failed requests are never cached as empty series |
-| **Stale-Cache Fallback** | If the World Bank API is unreachable, an expired but valid matching cache is served and explicitly labelled **`stale cache â€” API unavailable`** with its original retrieval timestamp |
+| **Stale-Cache Fallback** | If the World Bank API is unreachable, an expired but valid matching cache is served and explicitly labelled **`stale cache — API unavailable`** with its original retrieval timestamp |
 | **Legacy Offline Archive** | Original local CSVs (`data/raw/` and `data/processed/`) are never treated as verified API caches; an offline viewer displays them clearly labelled as an archive without current API provenance |
 
 ### 3. Architecture & Automated Test Suite
@@ -131,6 +132,6 @@ The repository separates the interactive web platform, reusable backend modules,
 
 ## Methodological & deployment boundaries
 
-- **Ephemeral cloud cache storage:** Prepared for **Streamlit Community Cloud** (`docs/DEPLOYMENT.md`), where local container files may reset across restarts. Caches act strictly as a performance optimisation rather than durable storageâ€”researchers are advised to retain downloaded workbooks and JSON provenance logs.
+- **Ephemeral cloud cache storage:** Prepared for **Streamlit Community Cloud** (`docs/DEPLOYMENT.md`), where local container files may reset across restarts. Caches act strictly as a performance optimisation rather than durable storage—researchers are advised to retain downloaded workbooks and JSON provenance logs.
 - **Checksums vs. authenticity signatures:** Cache checksums verify file integrity against accidental corruption rather than cryptographic origin signing.
 - **Upstream World Bank revisions:** Because World Bank Open Data periodically revises historical macroeconomic series, downloaded citation files and JSON settings logs preserve exact retrieval dates and definitions for future auditability.
