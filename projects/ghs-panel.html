@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-01">
+<meta name="description" content="Harmonising 5 waves of Nigeria’s GHS-Panel (24,242 observations; 8,584 households) to model shock vulnerability and evaluate out-of-wave Proxy Means Testing.">
+
+<title>Nigeria GHS-Panel (2010–2024): Welfare Dynamics &amp; ML Targeting – Malik Kolade</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/malik-ishola.jpg" rel="icon" type="image/jpeg">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-3be04e9191975886ffbbdc1e6b376307.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-7db7efb94787c9c2c9a6e68871b33015.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-3be04e9191975886ffbbdc1e6b376307.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Nigeria GHS-Panel (2010–2024): Welfare Dynamics &amp; ML Targeting – Malik Kolade">
+<meta property="og:description" content="Harmonising 5 waves of Nigeria’s GHS-Panel (24,242 observations; 8,584 households) to model shock vulnerability and evaluate out-of-wave Proxy Means Testing.">
+<meta property="og:image" content="https://nicholasmile.github.io/malik_kolade.github.io/assets/fig_11_1_macro_welfare_food_security.png">
+<meta property="og:site_name" content="Malik Kolade">
+<meta property="og:image:height" content="2567">
+<meta property="og:image:width" content="3277">
+<meta name="twitter:title" content="Nigeria GHS-Panel (2010–2024): Welfare Dynamics &amp; ML Targeting – Malik Kolade">
+<meta name="twitter:description" content="Harmonising 5 waves of Nigeria’s GHS-Panel (24,242 observations; 8,584 households) to model shock vulnerability and evaluate out-of-wave Proxy Means Testing.">
+<meta name="twitter:image" content="https://nicholasmile.github.io/malik_kolade.github.io/assets/fig_11_1_macro_welfare_food_security.png">
+<meta name="twitter:image-height" content="2567">
+<meta name="twitter:image-width" content="3277">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Malik Kolade</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../projects.html"> 
+<span class="menu-text">Case Studies</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../articles.html"> 
+<span class="menu-text">Writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../cv.html"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Nicholasmile"> <i class="bi bi-github" role="img" aria-label="GitHub profile">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:theonlykolademalik@gmail.com"> <i class="bi bi-envelope" role="img" aria-label="Email Malik">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#longitudinal-welfare-dynamics-and-ml-social-protection-targeting-in-nigeria" id="toc-longitudinal-welfare-dynamics-and-ml-social-protection-targeting-in-nigeria" class="nav-link active" data-scroll-target="#longitudinal-welfare-dynamics-and-ml-social-protection-targeting-in-nigeria">Longitudinal welfare dynamics and ML social-protection targeting in Nigeria</a></li>
+  <li><a href="#the-policy-and-empirical-question" id="toc-the-policy-and-empirical-question" class="nav-link" data-scroll-target="#the-policy-and-empirical-question">The policy and empirical question</a></li>
+  <li><a href="#end-to-end-harmonisation-validation-pipeline" id="toc-end-to-end-harmonisation-validation-pipeline" class="nav-link" data-scroll-target="#end-to-end-harmonisation-validation-pipeline">End-to-end harmonisation &amp; validation pipeline</a></li>
+  <li><a href="#empirical-policy-findings" id="toc-empirical-policy-findings" class="nav-link" data-scroll-target="#empirical-policy-findings">Empirical &amp; policy findings</a></li>
+  <li><a href="#reproducible-repository-structure" id="toc-reproducible-repository-structure" class="nav-link" data-scroll-target="#reproducible-repository-structure">Reproducible repository structure</a></li>
+  <li><a href="#methodological-boundaries" id="toc-methodological-boundaries" class="nav-link" data-scroll-target="#methodological-boundaries">Methodological boundaries</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Nigeria GHS-Panel (2010–2024): Welfare Dynamics &amp; ML Targeting</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Econometrics</div>
+    <div class="quarto-category">Machine Learning</div>
+    <div class="quarto-category">Python</div>
+    <div class="quarto-category">Panel Data</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Harmonising 5 waves of Nigeria’s GHS-Panel (24,242 observations; 8,584 households) to model shock vulnerability and evaluate out-of-wave Proxy Means Testing.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta column-page-left">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 1, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span class="tag">Panel Econometrics</span> <span class="tag">Machine Learning</span> <span class="tag">Python</span> <span class="tag">World Bank LSMS-ISA</span> <span class="tag">Policy Research</span></p>
+<section id="longitudinal-welfare-dynamics-and-ml-social-protection-targeting-in-nigeria" class="level2 feature-band">
+<h2 class="anchored" data-anchor-id="longitudinal-welfare-dynamics-and-ml-social-protection-targeting-in-nigeria">Longitudinal welfare dynamics and ML social-protection targeting in Nigeria</h2>
+<p>Harmonising <strong>5 waves of the Nigeria General Household Survey–Panel (2010/11–2023/24)</strong>—across <strong>519 raw survey files</strong>, <strong>24,242 household-wave observations</strong>, and <strong>8,584 unique households</strong>—to identify what buffers households against inflation shocks and test out-of-wave Proxy Means Testing (PMT).</p>
+<p><a href="../contact.html" class="btn-primary-custom">Request Code &amp; Working Paper</a> <a href="../research.html" class="btn-secondary-custom">Explore Research Experience</a></p>
+</section>
+<div class="stat-strip">
+<div class="stat">
+<p><strong>−31.8% welfare</strong> <span>National real consumption (2010–2024)</span></p>
+</div>
+<div class="stat">
+<p><strong>86.0% macro shift</strong> <span>Share of 2023/24 FIES surge from regime shift</span></p>
+</div>
+<div class="stat">
+<p><strong>81.7% precision</strong> <span>Top-10% out-of-wave Wave 5 targeting</span></p>
+</div>
+<div class="stat">
+<p><strong>24,242 records</strong> <span>Harmonised panel across 8,584 households</span></p>
+</div>
+</div>
+<p class="metric-note">
+All figures are survey-weighted or evaluated out-of-wave on Wave 5 (2023/24) using models trained strictly on Waves 1–4.
+</p>
+<section id="the-policy-and-empirical-question" class="level2">
+<h2 class="anchored" data-anchor-id="the-policy-and-empirical-question">The policy and empirical question</h2>
+<p>Between 2010 and 2024, Nigerian households experienced a decade-long erosion of real purchasing power followed by an acute cost-of-living shock. For economists and policymakers designing Nigeria’s <strong>National Social Register (NSR)</strong> and shock-responsive cash transfers, single-wave cross-sectional snapshots confuse chronic structural poverty with acute macroeconomic shock vulnerability.</p>
+<p>This project builds an end-to-end, leakage-free econometrics and machine-learning pipeline to answer two questions:</p>
+<ol type="1">
+<li><strong>What protects households within their own lifecycles?</strong> Which assets, tenure arrangements, and community characteristics causally buffer consumption and food adequacy over time?</li>
+<li><strong>How should Proxy Means Tests adapt during macro crises?</strong> How accurately can pre-crisis ML models rank food-insecure households out-of-wave when inflation shifts the entire welfare distribution?</li>
+</ol>
+</section>
+<section id="end-to-end-harmonisation-validation-pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="end-to-end-harmonisation-validation-pipeline">End-to-end harmonisation &amp; validation pipeline</h2>
+<div class="card-grid">
+<section id="multi-wave-panel-harmonisation" class="level3 info-card">
+<h3 class="anchored" data-anchor-id="multi-wave-panel-harmonisation">1. Multi-wave panel harmonisation</h3>
+<p>Merged 519 raw LSMS-ISA CSVs across Waves 1–5 into a validated <strong>104-column Parquet panel</strong> (<code>24,242</code> observations; <code>8,584</code> unique households), standardising consumption, <code>FIES</code>/<code>rCSI</code>, shocks, PCA assets, tenure, credit, and geospatial features (<code>EVI/NDVI</code>).</p>
+</section>
+<section id="attrition-weighting-audits" class="level3 info-card">
+<h3 class="anchored" data-anchor-id="attrition-weighting-audits">2. Attrition &amp; weighting audits</h3>
+<p>Verified cross-wave household keys, survey sampling weights, a balanced 5-wave panel (<code>1,352</code> households), and Inverse Probability of Attrition Weights (<code>IPAW</code>), with all 13 Wave 1 baseline covariates satisfying Imbens–Wooldridge balance (<code>|Normalized Diff| ≤ 0.154</code>).</p>
+</section>
+<section id="econometrics-out-of-wave-ml" class="level3 info-card">
+<h3 class="anchored" data-anchor-id="econometrics-out-of-wave-ml">3. Econometrics &amp; out-of-wave ML</h3>
+<p>Estimated Two-Way Fixed Effects (<code>TWFE</code>), Mundlak Correlated Random Effects (<code>CRE</code>), weighted Oaxaca-Blinder decompositions, and strict out-of-wave (<code>Waves 1–4 → Wave 5</code>) targeting models across Top 10%, 20%, and 30% budget caps.</p>
+</section>
+</div>
+</section>
+<section id="empirical-policy-findings" class="level2">
+<h2 class="anchored" data-anchor-id="empirical-policy-findings">Empirical &amp; policy findings</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">1. Welfare &amp; Food-Security Trajectory</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">2. Within-Household Resilience (TWFE &amp; CRE)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">3. Out-of-Wave ML Targeting (<code>Waves 1–4 → Wave 5</code>)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">4. Social Protection Design Implications</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>Survey-weighted real per-capita consumption (in constant 2018 ₦) contracted across every wave, while moderate-to-severe food insecurity (<code>FIES ≥ 4</code>) jumped by <strong>+24.55 percentage points</strong> between 2018/19 and 2023/24—with <strong>28.4%</strong> of Wave 5 households experiencing severe deprivation (<code>FIES ≥ 7</code>).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Indicator</th>
+<th style="text-align: right;">2010/11 (Wave 1)</th>
+<th style="text-align: right;">2018/19 (Wave 4)</th>
+<th style="text-align: right;">2023/24 (Wave 5)</th>
+<th style="text-align: right;">Net Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>National real consumption</strong></td>
+<td style="text-align: right;">₦289,743</td>
+<td style="text-align: right;">₦213,927</td>
+<td style="text-align: right;">₦197,653</td>
+<td style="text-align: right;"><strong>−31.8%</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Urban real consumption</strong></td>
+<td style="text-align: right;">₦372,422</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">₦239,690</td>
+<td style="text-align: right;"><strong>−35.6%</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Rural real consumption</strong></td>
+<td style="text-align: right;">₦234,590</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">₦170,689</td>
+<td style="text-align: right;"><strong>−27.2%</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Food-price shock incidence</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">18.5%</td>
+<td style="text-align: right;">78.2%</td>
+<td style="text-align: right;"><strong>+59.7 pp</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Moderate/severe FIES (<code>≥ 4</code>)</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">32.9%</td>
+<td style="text-align: right;">57.5%</td>
+<td style="text-align: right;"><strong>+24.55 pp</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Formal safety-net coverage</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">10.4%</td>
+<td style="text-align: right;">3.8%</td>
+<td style="text-align: right;"><strong>−6.6 pp</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Oaxaca-Blinder Decomposition:</strong> Although food-price shock reports quadrupled (<code>18.5% → 78.2%</code>), observed covariate shifts explained only <strong>14.0% (<code>+3.43 pp</code>)</strong> of the FIES surge. The remaining <strong>86.0% (<code>+21.12 pp</code>)</strong> stemmed from an economy-wide macroeconomic structural shift following the 2023 fuel-subsidy removal, exchange-rate unification, and ~40% food inflation.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/fig_11_1_macro_welfare_food_security.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Figure 1: Empirical welfare dynamics and food-security trajectory across Nigeria GHS-Panel Waves 1–5 (2010–2024).</figcaption>
+</figure>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p>Cluster-robust Mundlak Wald tests reject standard Random Effects across all outcomes (<code>p &lt; 10⁻⁸</code>), confirming substantial unobserved household heterogeneity:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Factor / Shock</th>
+<th>Estimation</th>
+<th style="text-align: right;">Estimated Effect</th>
+<th style="text-align: right;">Significance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Durable assets (<code>+1 SD</code> PCA index)</strong></td>
+<td>Within-HH TWFE</td>
+<td style="text-align: right;"><strong>+6.07%</strong> real welfare</td>
+<td style="text-align: right;"><code>p &lt; 0.01</code></td>
+</tr>
+<tr class="even">
+<td><strong>Owned agricultural plots</strong></td>
+<td>Within-HH TWFE</td>
+<td style="text-align: right;"><strong>+4.07%</strong> real welfare</td>
+<td style="text-align: right;"><code>p &lt; 0.05</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Credit access (formal/informal)</strong></td>
+<td>Within-HH TWFE</td>
+<td style="text-align: right;"><strong>+3.67%</strong> real welfare</td>
+<td style="text-align: right;"><code>p &lt; 0.10</code></td>
+</tr>
+<tr class="even">
+<td><strong>Dwelling ownership</strong></td>
+<td>Within-HH TWFE</td>
+<td style="text-align: right;"><strong>−3.85 pp</strong> 12m food shortage</td>
+<td style="text-align: right;"><code>p &lt; 0.01</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Transition to female headship</strong></td>
+<td>Within-HH TWFE</td>
+<td style="text-align: right;"><strong>−7.61%</strong> welfare / <strong>+0.48</strong> FIES</td>
+<td style="text-align: right;"><code>p &lt; 0.01</code> / <code>p &lt; 0.05</code></td>
+</tr>
+<tr class="even">
+<td><strong>Food-price shock</strong></td>
+<td>Within-HH TWFE</td>
+<td style="text-align: right;"><strong>+14.97 pp</strong> food shortage / <strong>+5.54 pp</strong> severe FIES</td>
+<td style="text-align: right;"><code>p &lt; 0.01</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Climate / agricultural shock</strong></td>
+<td>Within-HH TWFE</td>
+<td style="text-align: right;"><strong>+11.32 pp</strong> 12m food shortage</td>
+<td style="text-align: right;"><code>p &lt; 0.01</code></td>
+</tr>
+<tr class="even">
+<td><strong>Head education (<code>+1</code> tier)</strong></td>
+<td>Mundlak CRE</td>
+<td style="text-align: right;"><strong>+7.01%</strong> real welfare</td>
+<td style="text-align: right;"><code>p &lt; 0.01</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Road remoteness (<code>+1</code> log-km)</strong></td>
+<td>Mundlak CRE</td>
+<td style="text-align: right;"><strong>−2.76%</strong> real welfare</td>
+<td style="text-align: right;"><code>p &lt; 0.01</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Why expenditure alone understates crisis distress:</strong> Cross-sectionally, female-headed households appear <code>8.32%</code> wealthier because they are concentrated in higher-expenditure Southern states—masking the sharp <code>-7.61%</code> drop when a household transitions into female headship via widowhood or separation. Similarly, climate and health shocks slightly raise measured expenditure (<code>+3.0%</code> to <code>+6.6%</code>) via distress medical and market food outlays even as caloric adequacy falls.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/fig_11_2_zonal_divergence_and_decomposition.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Figure 2: Within-household resilience factors and shock decomposition estimates across panel specifications.</figcaption>
+</figure>
+</div>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p>Models were trained strictly on pre-2020 waves (<code>Waves 1–4</code>) and evaluated out-of-sample on <code>Wave 5 (2023/24)</code> under realistic fiscal coverage caps:</p>
+<ul>
+<li><strong>Ultra-poor emergency relief (<code>Top 10%</code> budget cap):</strong> Augmenting baseline demographic-and-shock PMT predictors with durable assets, dwelling/plot tenure, credit access, and road/market remoteness raises Wave 5 targeting precision to <strong>80.0%–81.7%</strong> (<code>+1.3</code> to <code>+1.5 pp</code> over baseline) for moderate/severe FIES, and <strong>48.6%–50.1%</strong> (<code>+3.6</code> to <code>+3.8 pp</code>, <strong>1.76× lift</strong> over random selection) for severe hunger (<code>FIES ≥ 7</code>).</li>
+<li><strong>Broad shock expansion (<code>Top 30%</code> budget cap):</strong> When expanding coverage during a nationwide inflation shock, <strong>L2-regularized Logistic Regression</strong> (<code>ROC-AUC = 0.6791</code> on FIES; <code>0.6754</code> on food shortage) outperforms Random Forest and Gradient Boosting (<code>0.6046–0.6589</code>), which overfit pre-crisis regional and asset interactions that break down under macro price shifts.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/fig_11_3_econometrics_and_ml_synthesis.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Figure 3: Out-of-wave Wave 5 Proxy Means Testing targeting precision and lift across budget caps.</figcaption>
+</figure>
+</div>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<ul>
+<li><strong>Separate chronic vs.&nbsp;shock-responsive targeting:</strong> Reserve static asset-based Proxy Means Tests for chronic poverty identification, while incorporating high-frequency market-price triggers and rapid eligibility recalibration during inflation shocks.</li>
+<li><strong>Add vulnerability transition flags:</strong> Recent widowhood or spousal separation triggers acute welfare and food-security drops that static regional averages miss.</li>
+<li><strong>Combine consumption with experiential metrics:</strong> Pair expenditure surveys with <code>FIES</code> indicators so distress spending does not disguise nutritional deterioration.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="reproducible-repository-structure" class="level2">
+<h2 class="anchored" data-anchor-id="reproducible-repository-structure">Reproducible repository structure</h2>
+<p>The codebase (<code>Nigeria_household_survey</code>) is organised as a sequential 12-notebook pipeline producing publication-ready LaTeX tables and 300-DPI figures:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Module</th>
+<th>Files</th>
+<th>Role in Pipeline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Data Harmonisation</strong></td>
+<td><code>notebooks/01</code> – <code>06</code></td>
+<td>Clean and standardise demographics, consumption, <code>FIES</code>/<code>rCSI</code>, shocks, PCA assets, tenure, credit, safety nets, and <code>EVI/NDVI</code> geospatial variables</td>
+</tr>
+<tr class="even">
+<td><strong>Panel &amp; Quality Audits</strong></td>
+<td><code>notebooks/07</code> – <code>08</code></td>
+<td>Merge <code>ghs_panel_waves1_5_full.parquet</code> (<code>24,242 × 104</code>), run integrity checks, and audit missingness</td>
+</tr>
+<tr class="odd">
+<td><strong>Econometrics &amp; ML</strong></td>
+<td><code>notebooks/09</code> – <code>12</code></td>
+<td>Estimate <code>TWFE</code>, Mundlak <code>CRE</code>, Oaxaca-Blinder decompositions, out-of-wave ML targeting, and <code>IPAW</code> attrition robustness</td>
+</tr>
+<tr class="even">
+<td><strong>Publication Outputs</strong></td>
+<td><code>outputs/figures</code> &amp; <code>tables</code></td>
+<td>300-DPI vector/PNG figures (<code>fig_11_1</code>–<code>fig_11_3</code>), 17 LaTeX/CSV tables, working paper, and analytical decision log</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="methodological-boundaries" class="level2">
+<h2 class="anchored" data-anchor-id="methodological-boundaries">Methodological boundaries</h2>
+<ul>
+<li><strong>Observational identification:</strong> Within-household fixed effects control for time-invariant unobserved heterogeneity and aggregate wave shocks, but time-varying unobservables cannot be fully ruled out without experimental variation.</li>
+<li><strong>Out-of-wave regime shifts:</strong> Evaluating <code>Waves 1–4</code> models on <code>Wave 5</code> directly tests temporal generalisation across a major macroeconomic shock, demonstrating why regularized linear models and dynamic price triggers outperform rigid tree splits.</li>
+<li><strong>Operational deployment:</strong> Moving from survey validation to administrative social-registry scoring requires field verification of proxy variables and local cost-benefit calibration.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/nicholasmile\.github\.io\/malik_kolade\.github\.io\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

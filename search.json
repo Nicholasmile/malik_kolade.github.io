@@ -1,0 +1,408 @@
+[
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research",
+    "section": "",
+    "text": "My research bridges primary field data collection and advanced quantitative analysis, spanning household surveys in Lagos State, longitudinal panel econometrics, causal inference, and machine learning for out-of-wave prediction."
+  },
+  {
+    "objectID": "research.html#core-research-domains",
+    "href": "research.html#core-research-domains",
+    "title": "Research",
+    "section": "Core Research Domains",
+    "text": "Core Research Domains\n\n\nPrimary Field Research & Surveys\nExecuting structured household and water-vendor interviews alongside neighbourhood water-access and quality surveys across diverse communities in Lagos State, enforcing live questionnaire checks and field data-quality controls.\n\n\nLongitudinal & Panel Econometrics\nMulti-wave survey harmonisation, Two-Way Fixed Effects (TWFE), Mundlak Correlated Random Effects (CRE), weighted Oaxaca-Blinder decompositions, and Inverse Probability of Attrition Weighting (IPAW).\n\n\nReproducible Research Tooling\nBuilding automated data-validation pipelines, checksum-verified World Bank data clients, and documented Parquet/CSV datasets that make empirical workflows transparent and auditable."
+  },
+  {
+    "objectID": "research.html#active-flagship-research-work",
+    "href": "research.html#active-flagship-research-work",
+    "title": "Research",
+    "section": "Active & Flagship Research Work",
+    "text": "Active & Flagship Research Work\n\nWORKING PAPER · PANEL ECONOMETRICS & ML\n\nWelfare Dynamics, Shock Vulnerability, and Out-of-Wave ML Targeting in Nigeria (2010–2024)\nHarmonised 519 raw LSMS-ISA files across five waves of the Nigeria General Household Survey–Panel (24,242 household-wave records; 8,584 unique households) to quantify 14-year real consumption erosion (−31.8%), decompose the 2023/24 food-insecurity surge (86.0% macroeconomic regime shift), estimate within-household TWFE resilience buffers, and evaluate out-of-wave Proxy Means Testing under fiscal budget caps.\nRead Full Case Study →"
+  },
+  {
+    "objectID": "research.html#empirical-standards-mentorship",
+    "href": "research.html#empirical-standards-mentorship",
+    "title": "Research",
+    "section": "Empirical Standards & Mentorship",
+    "text": "Empirical Standards & Mentorship\n\nSurvey Data Quality & Provenance: Combining firsthand field interviewing experience with strict secondary data auditing—preserving missingness transparently, verifying longitudinal household keys, and testing baseline covariate balance (|Normalized Diff| ≤ 0.154).\nAcademic & Quantitative Mentorship: Guided 25+ undergraduate research projects from topic framing and credible data sourcing through econometric estimation, diagnostic testing, and plain-language interpretation."
+  },
+  {
+    "objectID": "research.html#research-collaborations-working-papers",
+    "href": "research.html#research-collaborations-working-papers",
+    "title": "Research",
+    "section": "Research Collaborations & Working Papers",
+    "text": "Research Collaborations & Working Papers\nIf you are looking for support on primary survey design, panel data harmonisation, econometric modelling, or would like to request draft manuscripts, reach out directly.\n\nGet in Touch View Complete CV"
+  },
+  {
+    "objectID": "projects/ghs-panel.html",
+    "href": "projects/ghs-panel.html",
+    "title": "Nigeria GHS-Panel (2010–2024): Welfare Dynamics & ML Targeting",
+    "section": "",
+    "text": "Panel Econometrics Machine Learning Python World Bank LSMS-ISA Policy Research\nAll figures are survey-weighted or evaluated out-of-wave on Wave 5 (2023/24) using models trained strictly on Waves 1–4."
+  },
+  {
+    "objectID": "projects/ghs-panel.html#longitudinal-welfare-dynamics-and-ml-social-protection-targeting-in-nigeria",
+    "href": "projects/ghs-panel.html#longitudinal-welfare-dynamics-and-ml-social-protection-targeting-in-nigeria",
+    "title": "Nigeria GHS-Panel (2010–2024): Welfare Dynamics & ML Targeting",
+    "section": "Longitudinal welfare dynamics and ML social-protection targeting in Nigeria",
+    "text": "Longitudinal welfare dynamics and ML social-protection targeting in Nigeria\nHarmonising 5 waves of the Nigeria General Household Survey–Panel (2010/11–2023/24)—across 519 raw survey files, 24,242 household-wave observations, and 8,584 unique households—to identify what buffers households against inflation shocks and test out-of-wave Proxy Means Testing (PMT).\nRequest Code & Working Paper Explore Research Experience"
+  },
+  {
+    "objectID": "projects/ghs-panel.html#the-policy-and-empirical-question",
+    "href": "projects/ghs-panel.html#the-policy-and-empirical-question",
+    "title": "Nigeria GHS-Panel (2010–2024): Welfare Dynamics & ML Targeting",
+    "section": "The policy and empirical question",
+    "text": "The policy and empirical question\nBetween 2010 and 2024, Nigerian households experienced a decade-long erosion of real purchasing power followed by an acute cost-of-living shock. For economists and policymakers designing Nigeria’s National Social Register (NSR) and shock-responsive cash transfers, single-wave cross-sectional snapshots confuse chronic structural poverty with acute macroeconomic shock vulnerability.\nThis project builds an end-to-end, leakage-free econometrics and machine-learning pipeline to answer two questions:\n\nWhat protects households within their own lifecycles? Which assets, tenure arrangements, and community characteristics causally buffer consumption and food adequacy over time?\nHow should Proxy Means Tests adapt during macro crises? How accurately can pre-crisis ML models rank food-insecure households out-of-wave when inflation shifts the entire welfare distribution?"
+  },
+  {
+    "objectID": "projects/ghs-panel.html#end-to-end-harmonisation-validation-pipeline",
+    "href": "projects/ghs-panel.html#end-to-end-harmonisation-validation-pipeline",
+    "title": "Nigeria GHS-Panel (2010–2024): Welfare Dynamics & ML Targeting",
+    "section": "End-to-end harmonisation & validation pipeline",
+    "text": "End-to-end harmonisation & validation pipeline\n\n\n1. Multi-wave panel harmonisation\nMerged 519 raw LSMS-ISA CSVs across Waves 1–5 into a validated 104-column Parquet panel (24,242 observations; 8,584 unique households), standardising consumption, FIES/rCSI, shocks, PCA assets, tenure, credit, and geospatial features (EVI/NDVI).\n\n\n2. Attrition & weighting audits\nVerified cross-wave household keys, survey sampling weights, a balanced 5-wave panel (1,352 households), and Inverse Probability of Attrition Weights (IPAW), with all 13 Wave 1 baseline covariates satisfying Imbens–Wooldridge balance (|Normalized Diff| ≤ 0.154).\n\n\n3. Econometrics & out-of-wave ML\nEstimated Two-Way Fixed Effects (TWFE), Mundlak Correlated Random Effects (CRE), weighted Oaxaca-Blinder decompositions, and strict out-of-wave (Waves 1–4 → Wave 5) targeting models across Top 10%, 20%, and 30% budget caps."
+  },
+  {
+    "objectID": "projects/ghs-panel.html#empirical-policy-findings",
+    "href": "projects/ghs-panel.html#empirical-policy-findings",
+    "title": "Nigeria GHS-Panel (2010–2024): Welfare Dynamics & ML Targeting",
+    "section": "Empirical & policy findings",
+    "text": "Empirical & policy findings\n\n1. Welfare & Food-Security Trajectory2. Within-Household Resilience (TWFE & CRE)3. Out-of-Wave ML Targeting (Waves 1–4 → Wave 5)4. Social Protection Design Implications\n\n\nSurvey-weighted real per-capita consumption (in constant 2018 ₦) contracted across every wave, while moderate-to-severe food insecurity (FIES ≥ 4) jumped by +24.55 percentage points between 2018/19 and 2023/24—with 28.4% of Wave 5 households experiencing severe deprivation (FIES ≥ 7).\n\n\n\n\n\n\n\n\n\n\nIndicator\n2010/11 (Wave 1)\n2018/19 (Wave 4)\n2023/24 (Wave 5)\nNet Change\n\n\n\n\nNational real consumption\n₦289,743\n₦213,927\n₦197,653\n−31.8%\n\n\nUrban real consumption\n₦372,422\n—\n₦239,690\n−35.6%\n\n\nRural real consumption\n₦234,590\n—\n₦170,689\n−27.2%\n\n\nFood-price shock incidence\n—\n18.5%\n78.2%\n+59.7 pp\n\n\nModerate/severe FIES (≥ 4)\n—\n32.9%\n57.5%\n+24.55 pp\n\n\nFormal safety-net coverage\n—\n10.4%\n3.8%\n−6.6 pp\n\n\n\n\nOaxaca-Blinder Decomposition: Although food-price shock reports quadrupled (18.5% → 78.2%), observed covariate shifts explained only 14.0% (+3.43 pp) of the FIES surge. The remaining 86.0% (+21.12 pp) stemmed from an economy-wide macroeconomic structural shift following the 2023 fuel-subsidy removal, exchange-rate unification, and ~40% food inflation.\n\n\n\n\nFigure 1: Empirical welfare dynamics and food-security trajectory across Nigeria GHS-Panel Waves 1–5 (2010–2024).\n\n\n\n\nCluster-robust Mundlak Wald tests reject standard Random Effects across all outcomes (p &lt; 10⁻⁸), confirming substantial unobserved household heterogeneity:\n\n\n\n\n\n\n\n\n\nFactor / Shock\nEstimation\nEstimated Effect\nSignificance\n\n\n\n\nDurable assets (+1 SD PCA index)\nWithin-HH TWFE\n+6.07% real welfare\np &lt; 0.01\n\n\nOwned agricultural plots\nWithin-HH TWFE\n+4.07% real welfare\np &lt; 0.05\n\n\nCredit access (formal/informal)\nWithin-HH TWFE\n+3.67% real welfare\np &lt; 0.10\n\n\nDwelling ownership\nWithin-HH TWFE\n−3.85 pp 12m food shortage\np &lt; 0.01\n\n\nTransition to female headship\nWithin-HH TWFE\n−7.61% welfare / +0.48 FIES\np &lt; 0.01 / p &lt; 0.05\n\n\nFood-price shock\nWithin-HH TWFE\n+14.97 pp food shortage / +5.54 pp severe FIES\np &lt; 0.01\n\n\nClimate / agricultural shock\nWithin-HH TWFE\n+11.32 pp 12m food shortage\np &lt; 0.01\n\n\nHead education (+1 tier)\nMundlak CRE\n+7.01% real welfare\np &lt; 0.01\n\n\nRoad remoteness (+1 log-km)\nMundlak CRE\n−2.76% real welfare\np &lt; 0.01\n\n\n\n\nWhy expenditure alone understates crisis distress: Cross-sectionally, female-headed households appear 8.32% wealthier because they are concentrated in higher-expenditure Southern states—masking the sharp -7.61% drop when a household transitions into female headship via widowhood or separation. Similarly, climate and health shocks slightly raise measured expenditure (+3.0% to +6.6%) via distress medical and market food outlays even as caloric adequacy falls.\n\n\n\n\nFigure 2: Within-household resilience factors and shock decomposition estimates across panel specifications.\n\n\n\n\nModels were trained strictly on pre-2020 waves (Waves 1–4) and evaluated out-of-sample on Wave 5 (2023/24) under realistic fiscal coverage caps:\n\nUltra-poor emergency relief (Top 10% budget cap): Augmenting baseline demographic-and-shock PMT predictors with durable assets, dwelling/plot tenure, credit access, and road/market remoteness raises Wave 5 targeting precision to 80.0%–81.7% (+1.3 to +1.5 pp over baseline) for moderate/severe FIES, and 48.6%–50.1% (+3.6 to +3.8 pp, 1.76× lift over random selection) for severe hunger (FIES ≥ 7).\nBroad shock expansion (Top 30% budget cap): When expanding coverage during a nationwide inflation shock, L2-regularized Logistic Regression (ROC-AUC = 0.6791 on FIES; 0.6754 on food shortage) outperforms Random Forest and Gradient Boosting (0.6046–0.6589), which overfit pre-crisis regional and asset interactions that break down under macro price shifts.\n\n\n\n\nFigure 3: Out-of-wave Wave 5 Proxy Means Testing targeting precision and lift across budget caps.\n\n\n\n\n\nSeparate chronic vs. shock-responsive targeting: Reserve static asset-based Proxy Means Tests for chronic poverty identification, while incorporating high-frequency market-price triggers and rapid eligibility recalibration during inflation shocks.\nAdd vulnerability transition flags: Recent widowhood or spousal separation triggers acute welfare and food-security drops that static regional averages miss.\nCombine consumption with experiential metrics: Pair expenditure surveys with FIES indicators so distress spending does not disguise nutritional deterioration."
+  },
+  {
+    "objectID": "projects/ghs-panel.html#reproducible-repository-structure",
+    "href": "projects/ghs-panel.html#reproducible-repository-structure",
+    "title": "Nigeria GHS-Panel (2010–2024): Welfare Dynamics & ML Targeting",
+    "section": "Reproducible repository structure",
+    "text": "Reproducible repository structure\nThe codebase (Nigeria_household_survey) is organised as a sequential 12-notebook pipeline producing publication-ready LaTeX tables and 300-DPI figures:\n\n\n\n\n\n\n\n\nModule\nFiles\nRole in Pipeline\n\n\n\n\nData Harmonisation\nnotebooks/01 – 06\nClean and standardise demographics, consumption, FIES/rCSI, shocks, PCA assets, tenure, credit, safety nets, and EVI/NDVI geospatial variables\n\n\nPanel & Quality Audits\nnotebooks/07 – 08\nMerge ghs_panel_waves1_5_full.parquet (24,242 × 104), run integrity checks, and audit missingness\n\n\nEconometrics & ML\nnotebooks/09 – 12\nEstimate TWFE, Mundlak CRE, Oaxaca-Blinder decompositions, out-of-wave ML targeting, and IPAW attrition robustness\n\n\nPublication Outputs\noutputs/figures & tables\n300-DPI vector/PNG figures (fig_11_1–fig_11_3), 17 LaTeX/CSV tables, working paper, and analytical decision log"
+  },
+  {
+    "objectID": "projects/ghs-panel.html#methodological-boundaries",
+    "href": "projects/ghs-panel.html#methodological-boundaries",
+    "title": "Nigeria GHS-Panel (2010–2024): Welfare Dynamics & ML Targeting",
+    "section": "Methodological boundaries",
+    "text": "Methodological boundaries\n\nObservational identification: Within-household fixed effects control for time-invariant unobserved heterogeneity and aggregate wave shocks, but time-varying unobservables cannot be fully ruled out without experimental variation.\nOut-of-wave regime shifts: Evaluating Waves 1–4 models on Wave 5 directly tests temporal generalisation across a major macroeconomic shock, demonstrating why regularized linear models and dynamic price triggers outperform rigid tree splits.\nOperational deployment: Moving from survey validation to administrative social-registry scoring requires field verification of proxy variables and local cost-benefit calibration."
+  },
+  {
+    "objectID": "projects/bank-marketing.html",
+    "href": "projects/bank-marketing.html",
+    "title": "Bank Marketing: Who Is More Likely to Subscribe?",
+    "section": "",
+    "text": "Request Code & Notebook Explore All Case Studies\nClassification Decision Science Class Imbalance Python Scikit-learn\nEvaluated once on a 20% stratified holdout test set using Balanced Logistic Regression (threshold = 0.64) trained without post-call duration."
+  },
+  {
+    "objectID": "projects/bank-marketing.html#capacity-constrained-customer-ranking-for-outbound-telemarketing",
+    "href": "projects/bank-marketing.html#capacity-constrained-customer-ranking-for-outbound-telemarketing",
+    "title": "Bank Marketing: Who Is More Likely to Subscribe?",
+    "section": "Capacity-constrained customer ranking for outbound telemarketing",
+    "text": "Capacity-constrained customer ranking for outbound telemarketing\nUsing exploratory analysis and leakage-free classification models across 41,176 deduplicated customer records to identify who is most likely to subscribe to a term deposit—and concentrating 44.7% of all holdout subscribers within the top 10% call queue (4.47× lift over random targeting).\nRequest Code & Notebook Explore All Case Studies"
+  },
+  {
+    "objectID": "projects/bank-marketing.html#the-business-and-analytical-question",
+    "href": "projects/bank-marketing.html#the-business-and-analytical-question",
+    "title": "Bank Marketing: Who Is More Likely to Subscribe?",
+    "section": "The business and analytical question",
+    "text": "The business and analytical question\nDuring outbound telemarketing campaigns, a bank can contact thousands of customers, yet only 11.3% eventually subscribe to a term deposit. Contacting the entire database wastes agent capacity and risks customer fatigue from repeated calls.\nThe core decision problem behind this study is straightforward:\n\nCan the bank use information available before a call is placed to rank customers by subscription likelihood and focus limited agent capacity on higher-propensity prospects?\n\nTo ensure the model reflects real pre-call deployment conditions and avoids misleading offline scores, two methodological choices anchor the analysis:\n\nExcluding post-call target leakage (duration): Call length is strongly correlated with subscription because customers who agree to open a term deposit stay on the phone longer. Because duration is unknown before dialling, it was excluded entirely so the model relies solely on pre-call customer, campaign, and macroeconomic attributes.\nEvaluating ranking value over raw accuracy: With an 88.7% negative class (no) and 11.3% positive class (yes), a naive classifier predicting \"no\" for everyone achieves 88.7% accuracy while finding zero subscribers. Model selection therefore prioritised Recall, F1-score, ROC-AUC, PR-AUC, and top-decile lift."
+  },
+  {
+    "objectID": "projects/bank-marketing.html#leakage-free-modelling-workflow",
+    "href": "projects/bank-marketing.html#leakage-free-modelling-workflow",
+    "title": "Bank Marketing: Who Is More Likely to Subscribe?",
+    "section": "Leakage-free modelling workflow",
+    "text": "Leakage-free modelling workflow\n\n\n1. Data hygiene & holdout isolation\nRemoved 12 exact duplicates (41,188 → 41,176 records) and carved out a strict 20% final holdout test set before any preprocessing, splitting the remaining 80% into development training and validation sets.\n\n\n2. Leakage-free preprocessing & comparison\nFit one-hot encoding and feature scaling exclusively on training folds, benchmarking 7 candidate classifiers—including Dummy, standard and balanced Logistic Regression, Decision Trees, and Random Forests.\n\n\n3. Threshold tuning & final evaluation\nSelected Balanced Logistic Regression, tuned the decision threshold to 0.64 on validation data for optimal F1-score, retrained on the full 80% development set, and evaluated once on the holdout test set."
+  },
+  {
+    "objectID": "projects/bank-marketing.html#empirical-findings-targeting-performance",
+    "href": "projects/bank-marketing.html#empirical-findings-targeting-performance",
+    "title": "Bank Marketing: Who Is More Likely to Subscribe?",
+    "section": "Empirical findings & targeting performance",
+    "text": "Empirical findings & targeting performance\n\n1. Exploratory Data Patterns2. Model Comparison & Holdout Results3. Capacity-Constrained Customer Ranking4. Model Signals & Business Takeaways\n\n\nExploratory analysis across demographics, contact channel, and campaign history revealed sharp behavioural differences prior to modelling:\n\nPrior campaign engagement: Customers contacted in a previous campaign subscribed at ~63.8%, compared with 9.3% among first-time prospects; those with a prior successful outcome (poutcome = success) converted at ~65.1%.\nContact fatigue & diminishing returns: Subscription rates declined steadily from ~13.0% on the first campaign contact down to 6.1% after five or more contacts.\nChannel & segment differences: Cellular outreach achieved ~14.7% conversion versus 5.2% for landline telephone. Students and retired customers recorded the highest conversion rates, though they represent smaller headcount segments than larger categories such as admin., blue-collar, and technician.\n\n\n\n\nFigure 1: Class imbalance in term-deposit subscriptions across the 41,176 deduplicated records (11.3% subscription rate).\n\n\n\n\n\nFigure 2: Subscription rate across customer job categories.\n\n\n\n\n\nFigure 3: Diminishing subscription returns as campaign contact frequency increases.\n\n\n\n\nAcross seven candidate classifiers compared on validation data, Balanced Logistic Regression delivered the strongest balance of subscriber recall and precision-recall discrimination, outperforming uncalibrated tree ensembles on minority-class recovery.\n\n\n\nFigure 4: Validation Recall, F1-score, and PR-AUC across candidate classification models.\n\n\nAfter tuning the validation decision threshold to 0.64 and retraining on the full development set, final evaluation on the unseen 20% holdout test set (8,236 customers) produced:\n\n\n\n\n\n\n\n\nHoldout Metric\nScore\nOperational Meaning\n\n\n\n\nROC-AUC\n0.800\nStrong overall ranking separation between subscribers and non-subscribers\n\n\nPR-AUC\n0.447\nNearly 4× lift over the 0.113 positive-class baseline\n\n\nRecall\n0.605\nCaptures 60.5% (561 of 928) of all actual holdout subscribers\n\n\nPrecision\n0.430\n561 true subscribers out of 1,305 flagged prospects (744 false positives)\n\n\nF1-Score\n0.502\nBalanced precision-recall harmonic mean at threshold 0.64\n\n\nAccuracy\n0.865\nOverall classification correctness (7,125 of 8,236 records)\n\n\n\n\n\n\nFigure 5: Holdout test confusion matrix for Balanced Logistic Regression at threshold 0.64 (TN = 6,564, FP = 744, FN = 367, TP = 561).\n\n\n\n\nRather than treating the 0.64 cutoff as a rigid binary rule, sorting customers by model score lets the bank align outreach directly with daily call-center capacity:\n\n\n\n\n\n\n\n\n\nShare of Customers Contacted\nPrecision\nSubscribers Captured\nLift vs. Random\n\n\n\n\nTop 10%\n50.4%\n44.7%\n4.47×\n\n\nTop 20%\n36.3%\n64.4%\n3.22×\n\n\nTop 30%\n27.4%\n73.1%\n2.44×\n\n\n\n\nHigh-efficiency targeting: Calling just the top 10% highest-scoring customers captures nearly 45% of all subscribers in the test set while eliminating 90% of outbound call volume. Expanding to the top 20% captures nearly two-thirds (64.4%) of all conversions.\n\n\n\n\nFigure 6: Trade-off between subscribers captured (%) and precision (%) across Top 10%, 20%, and 30% call-capacity tiers.\n\n\n\n\nInspecting the fitted logistic regression coefficients confirms that model rankings align closely with exploratory patterns:\n\nStrongest positive signals: Campaign timing (month_mar, month_aug, month_dec), prior contact (previously_contacted), consumer price index (cons.price.idx), and prior campaign success (poutcome_success).\nStrongest negative signals: Employment variation rate (emp.var.rate), landline contact (contact_telephone), and lower-converting campaign months (month_may, month_jun, month_nov).\n\n\n\n\nFigure 7: Top positive and negative standardized signals in the fitted Balanced Logistic Regression model.\n\n\nActionable recommendations for campaign teams:\n\nPrioritise warm campaign history: Weight prior campaign contact and successful past outcomes heavily when building call queues.\nCap repeated outreach: Limit follow-up attempts per customer to prevent diminishing conversion returns (13.0% → 6.1%) and agent burnout.\nPrefer cellular channels: Route outreach toward cellular contacts where conversion rates nearly triple landline performance (14.7% vs. 5.2%).\nDeploy as a ranking engine: Use model scores to order daily call lists by available staffing rather than relying on a fixed binary cutoff."
+  },
+  {
+    "objectID": "projects/bank-marketing.html#reproducible-project-structure",
+    "href": "projects/bank-marketing.html#reproducible-project-structure",
+    "title": "Bank Marketing: Who Is More Likely to Subscribe?",
+    "section": "Reproducible project structure",
+    "text": "Reproducible project structure\nThe study (bank-marketing-portfolio) is structured as an end-to-end Python workflow exporting serialized validation metrics, threshold searches, ranking tables, and publication charts:\n\n\n\n\n\n\n\n\nModule\nFiles\nRole in Workflow\n\n\n\n\nAnalysis Notebook\nnotebooks/bank_marketing_analysis.ipynb\nData cleaning, EDA, train/validation/holdout splitting, model comparison, and threshold search\n\n\nExported Metrics\nresults/*.csv\nvalidation_model_comparison.csv, threshold_search.csv, final_model_metrics.csv, and top_customer_ranking.csv\n\n\nVisual Figures\nimages/*.png\nSeven high-resolution EDA, validation, confusion-matrix, ranking, and coefficient charts"
+  },
+  {
+    "objectID": "projects/bank-marketing.html#methodological-boundaries-limitations",
+    "href": "projects/bank-marketing.html#methodological-boundaries-limitations",
+    "title": "Bank Marketing: Who Is More Likely to Subscribe?",
+    "section": "Methodological boundaries & limitations",
+    "text": "Methodological boundaries & limitations\n\nHistorical campaign window (2008–2010): The UCI dataset reflects Portuguese retail banking campaigns conducted between 2008 and 2010; retraining on contemporary customer behaviour and interest-rate regimes is required before live deployment.\nMacroeconomic collinearity: Macroeconomic covariates (emp.var.rate, cons.price.idx, euribor3m) co-move across time, so individual regression coefficients reflect predictive associations within the fitted model rather than isolated causal effects.\nRanking scores vs. calibrated probabilities: Because class weights (balanced) were applied to improve minority-class recall, the 0.64 decision score is optimal for ranking and threshold selection rather than representing an unadjusted physical probability.\nDataset citation: S. Moro, P. Cortez, and P. Rita (2014). A Data-Driven Approach to Predict the Success of Bank Telemarketing. Decision Support Systems, 62, 22–31."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Economics, field reality, and reproducible data systems.",
+    "section": "",
+    "text": "OPEN TO DATA SCIENCE & QUANTITATIVE RESEARCH ROLES\n\n\n\n\nI’m Malik Kolade—I am an Economics graduate, Field Researcher, and an Aspiring Data Scientist, combining econometric methods, causal inference, machine learning, and Python data engineering to transform complex datasets and manual workflows into reliable insights and actionable decisions.\n\n\nExplore Case Studies Download CV (PDF)\n\n\n\n\n\n\n\n\nBASELagos, Nigeria\n\n\nECONOMICSBSc (Hons), LASU\n\n\nCOMPUTINGCS & Data Analytics, UoPeople\n\n\nCURRENTField Researcher & Data Scientist\n*Operational metric reported in CV; empirical and model metrics reflect validated survey and holdout test evaluations."
+  },
+  {
+    "objectID": "index.html#selected-case-studies",
+    "href": "index.html#selected-case-studies",
+    "title": "Economics, field reality, and reproducible data systems.",
+    "section": "Selected Case Studies",
+    "text": "Selected Case Studies\n\n\nFLAGSHIP · PANEL ECONOMETRICS & ML\n\nNigeria GHS-Panel (2010–2024): Welfare Dynamics & ML Targeting\nMerged 519 raw LSMS-ISA survey files across five waves (8,584 unique households) to track 14-year real consumption (−31.8%), decompose the 2023/24 food-security surge (86.0% macroeconomic regime shift via Oaxaca-Blinder), estimate within-household TWFE resilience buffers, and benchmark out-of-wave Proxy Means Testing.\nExamine full econometric & ML study →\n\n\n\n\nCLASSIFICATION · DECISION SCIENCE\n\nSmarter Bank Campaign Targeting\nBuilt a leakage-free classification and ranking pipeline concentrating ~45% of all term-deposit subscribers within the top 10% call list (0.800 ROC-AUC).\nRead case study →\n\n\n\nPYTHON ENGINEERING · STREAMLIT\n\nEconomic Data Pipeline & Research Platform\nEngineered a decoupled Python backend and Streamlit workspace for querying World Bank indicators, auditing coverage, and exporting citation-ready datasets.\nRead case study →"
+  },
+  {
+    "objectID": "index.html#how-i-work",
+    "href": "index.html#how-i-work",
+    "title": "Economics, field reality, and reproducible data systems.",
+    "section": "How I Work",
+    "text": "How I Work\n\n\nPrimary & Secondary Data Fluency\nFrom conducting household and water-vendor interviews across Lagos State to harmonising multi-wave national surveys, I understand how data is generated on the ground before it ever enters a DataFrame.\n\n\nCausal Rigour + Predictive Power\nI pair econometric identification (TWFE, CRE, decompositions) with leakage-free machine learning evaluated on real operational constraints like budget caps and call capacity.\n\n\nMaintainable Engineering\nI replace fragile spreadsheets with modular Python pipelines, transparent missingness rules, automated validation tests, and plain-language documentation teams can actually run."
+  },
+  {
+    "objectID": "index.html#technical-stack-training",
+    "href": "index.html#technical-stack-training",
+    "title": "Economics, field reality, and reproducible data systems.",
+    "section": "Technical Stack & Training",
+    "text": "Technical Stack & Training\nLanguages & Econometrics: Python (Pandas, NumPy, SciPy, Statsmodels, Scikit-learn) · SQL / MySQL · R · Stata · EViews · Excel\nEngineering & Reporting: Streamlit · Quarto · Git & GitHub · LaTeX · Reproducible Parquet Pipelines\nEducation & Fellowships: BSc Economics (LASU) · CS & Data Analytics (UoPeople) · TS Academy · Aspire Leaders Fellow · Government Analytics Fellow\n\nStart a Conversation View Complete CV"
+  },
+  {
+    "objectID": "contact.html",
+    "href": "contact.html",
+    "title": "Contact",
+    "section": "",
+    "text": "Available for Data Science, Quantitative Research, Business Analytics, and Policy Analytics roles, as well as empirical research collaborations and data-workflow consulting."
+  },
+  {
+    "objectID": "contact.html#what-to-include-in-your-message",
+    "href": "contact.html#what-to-include-in-your-message",
+    "title": "Contact",
+    "section": "What to include in your message",
+    "text": "What to include in your message\nIf you are reaching out about a role, research project, or data problem, sharing a brief overview helps me respond with relevant examples:\n\nRole or project scope: the business, policy, or research question you are working on.\nTimeline & format: full-time, contract, fellowship, or short-term research support.\nCode & working papers: if you would like access to private repositories (such as the full Nigeria GHS-Panel pipeline) or draft manuscripts, let me know your context and I will be glad to share them.\n\n\nSend an Email View My CV"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I’m  Malik Kolade—an Economics graduate, Field Researcher, and Data Scientist. I help turn messy real-world data and slow manual processes into clear, trustworthy evidence that people can actually use.\n\n\n\nMy interest in data began with a simple curiosity about how everyday decisions—made by households, small businesses, and policymakers (add up to larger economic outcomes). That curiosity led me to study Economics at Lagos State University (LASU), where I graduated with Second-Class Honours. Studying econometrics, mathematical economics, and public policy taught me how to ask disciplined questions, test assumptions against real evidence, and separate genuine cause-and-effect from surface-level coincidence.\nHowever, as I helped fellow students with empirical research and worked with daily retail records, I kept running into the same bottleneck: good ideas often stall because the underlying data is scattered, inconsistent, or trapped in slow manual spreadsheets. To bridge that gap between economic thinking and modern software tools, I expanded into Computer Science and Data Analytics at the University of the People (UoPeople), complemented by hands-on technical training and fellowships with TS Academy, the Aspire Leaders Program, and the Government Analytics Fellowship.\nToday, my work sits at the intersection of these two disciplines, combining the statistical rigour of an economist with the programming, automation, and machine-learning capabilities of a data scientist.\n\n\n\nOne aspect of my analytical approach is my appreciation of data beyond digital datasets. I have experience collecting information firsthand through field research, giving me a practical understanding of how data is generated, the conditions surrounding its collection, and the context required for meaningful interpretation.\nWorking as a Field Researcher on a water-access and quality project across Lagos State, I conduct structured household and water-vendor interviews as well as neighbourhood infrastructure surveys across both high-income and low-to-middle-income communities. Being out in the field teaches you things no textbook covers: how respondent fatigue affects answers, why clear questionnaire wording matters, and how small local details explain unexpected numbers in a dataset. When I sit down to clean multi-wave national surveys like Nigeria’s General Household Survey–Panel (GHS-Panel) or build automated data pipelines in Python, that ground-level perspective guides how I audit and validate every variable.\n\n\n\n\n\nLAGOS · FIELD & RESEARCH Combining primary survey collection with reproducible econometrics and Python data engineering."
+  },
+  {
+    "objectID": "about.html#my-story-from-economic-questions-to-practical-data-systems",
+    "href": "about.html#my-story-from-economic-questions-to-practical-data-systems",
+    "title": "About",
+    "section": "",
+    "text": "My interest in data began with a simple curiosity about how everyday decisions—made by households, small businesses, and policymakers (add up to larger economic outcomes). That curiosity led me to study Economics at Lagos State University (LASU), where I graduated with Second-Class Honours. Studying econometrics, mathematical economics, and public policy taught me how to ask disciplined questions, test assumptions against real evidence, and separate genuine cause-and-effect from surface-level coincidence.\nHowever, as I helped fellow students with empirical research and worked with daily retail records, I kept running into the same bottleneck: good ideas often stall because the underlying data is scattered, inconsistent, or trapped in slow manual spreadsheets. To bridge that gap between economic thinking and modern software tools, I expanded into Computer Science and Data Analytics at the University of the People (UoPeople), complemented by hands-on technical training and fellowships with TS Academy, the Aspire Leaders Program, and the Government Analytics Fellowship.\nToday, my work sits at the intersection of these two disciplines, combining the statistical rigour of an economist with the programming, automation, and machine-learning capabilities of a data scientist."
+  },
+  {
+    "objectID": "about.html#seeing-data-from-both-sides-field-code",
+    "href": "about.html#seeing-data-from-both-sides-field-code",
+    "title": "About",
+    "section": "",
+    "text": "One aspect of my analytical approach is my appreciation of data beyond digital datasets. I have experience collecting information firsthand through field research, giving me a practical understanding of how data is generated, the conditions surrounding its collection, and the context required for meaningful interpretation.\nWorking as a Field Researcher on a water-access and quality project across Lagos State, I conduct structured household and water-vendor interviews as well as neighbourhood infrastructure surveys across both high-income and low-to-middle-income communities. Being out in the field teaches you things no textbook covers: how respondent fatigue affects answers, why clear questionnaire wording matters, and how small local details explain unexpected numbers in a dataset. When I sit down to clean multi-wave national surveys like Nigeria’s General Household Survey–Panel (GHS-Panel) or build automated data pipelines in Python, that ground-level perspective guides how I audit and validate every variable."
+  },
+  {
+    "objectID": "about.html#how-i-approach-problems",
+    "href": "about.html#how-i-approach-problems",
+    "title": "About",
+    "section": "How I Approach Problems",
+    "text": "How I Approach Problems\n\n\n1. Start with the human decision\nBefore writing a line of code or choosing a model, I clarify what problem needs solving, what real-world limits exist (such as budget caps or staff capacity), and who will use the output.\n\n\n2. Keep the data honest\nA sophisticated model cannot rescue flawed data. I document where figures come from, preserve missing values transparently instead of hiding them, and test models on unseen data so results hold up in practice.\n\n\n3. Build tools people can maintain\nAnalysis creates lasting value when others can understand and reuse it. I organise my work into clean Python scripts, interactive apps, and plain-language documentation rather than fragile “black boxes.”"
+  },
+  {
+    "objectID": "about.html#experience-practical-impact",
+    "href": "about.html#experience-practical-impact",
+    "title": "About",
+    "section": "Experience & Practical Impact",
+    "text": "Experience & Practical Impact\nOutside of personal coding and research projects, much of my background comes from simplifying quantitative work for organisations, teams, and students:\n\nPrimary Field Research (Lagos State): Conducting structured household and vendor interviews and neighbourhood water-access surveys across diverse communities, enforcing live questionnaire checks and field data-quality standards.\nOperational Process Improvement (ALFA STORE): Managing daily sales, inventory, and cost records—and building a digital costing and reconciliation tool that cut repetitive manual calculation time by roughly 80%.\nResearch & Academic Mentorship (LASU & Afkindemy): Guiding 25+ undergraduate research projects from topic framing and credible data sourcing through econometric estimation and plain-English interpretation, alongside tutoring students via Afkindemy in Mathematics, Economics, and structured exam preparation.\nStudent Governance & Peer Teaching: Representing 170+ students in academic and welfare governance at LASU and leading peer tutorials designed to make quantitative methods and Excel approachable for beginners."
+  },
+  {
+    "objectID": "about.html#what-im-looking-for-next",
+    "href": "about.html#what-im-looking-for-next",
+    "title": "About",
+    "section": "What I’m Looking For Next",
+    "text": "What I’m Looking For Next\nI am open to opportunities across Data Science, Quantitative Research, Business Analytics, and Policy Analytics—particularly roles where I can contribute to data engineering, econometric or statistical modelling, predictive analytics, and evidence-driven decision-making."
+  },
+  {
+    "objectID": "about.html#lets-connect",
+    "href": "about.html#lets-connect",
+    "title": "About",
+    "section": "Let’s Connect",
+    "text": "Let’s Connect\nWhether you are hiring for an analytical role, collaborating on empirical research, or looking to turn a manual data workflow into a reliable system, I would be glad to hear from you.\n\nGet in Touch Explore Case Studies"
+  },
+  {
+    "objectID": "articles.html",
+    "href": "articles.html",
+    "title": "Writing",
+    "section": "",
+    "text": "I also write long-form essays and technical explainers, making complex econometric concepts, Nigerian macroeconomic developments, and practical data-science workflows accessible through clear, evidence-driven writing."
+  },
+  {
+    "objectID": "articles.html#featured-themes-series",
+    "href": "articles.html#featured-themes-series",
+    "title": "Writing",
+    "section": "Featured Themes & Series",
+    "text": "Featured Themes & Series\n\n\nEmpirical Economics Commentary\nLong-form analyses examining household welfare, inflation dynamics, food security, and public policy trade-offs using Nigerian and cross-country macroeconomic evidence.\n\n\nApplied Methods & Data Hygiene\nPractical notes on leakage-free machine learning, panel data harmonisation, missing-value discipline, and avoiding common pitfalls in empirical modelling.\n\n\nLearning & Career Reflections\nCandid writing on transitioning from Economics and Excel into Python programming, building quantitative intuition from first principles, and mentoring early-career researchers."
+  },
+  {
+    "objectID": "articles.html#selected-pieces-notes",
+    "href": "articles.html#selected-pieces-notes",
+    "title": "Writing",
+    "section": "Selected Pieces & Notes",
+    "text": "Selected Pieces & Notes\n\nCAREER & QUANTITATIVE LEARNING\n\nThe Humility of Starting Over\nA reflection on moving from Economics and spreadsheet workflows into Python and machine learning—treating syntax drills like mathematical problem sets and embracing beginner discomfort to build lasting technical fluency.\n\n\n\nEMPIRICAL POLICY NOTE\n\nWhy Expenditure Alone Can Mask Household Crisis Distress\nInsights from five waves of Nigeria’s General Household Survey–Panel showing how distress medical and food outlays can inflate measured spending even while experiential food security (FIES) deteriorates.\nExplore the underlying GHS-Panel study →"
+  },
+  {
+    "objectID": "articles.html#follow-connect",
+    "href": "articles.html#follow-connect",
+    "title": "Writing",
+    "section": "Follow & Connect",
+    "text": "Follow & Connect\nNew essays and empirical walkthroughs are shared alongside code repositories on GitHub and professional updates on LinkedIn.\n\nExplore Case Studies Get in Touch"
+  },
+  {
+    "objectID": "cv.html",
+    "href": "cv.html",
+    "title": "CV",
+    "section": "",
+    "text": "Economics Graduate · Data Scientist · Quantitative Researcher\nLagos, Nigeria · Email · GitHub\nDownload Full CV (PDF)"
+  },
+  {
+    "objectID": "cv.html#malik-ishola-kolade",
+    "href": "cv.html#malik-ishola-kolade",
+    "title": "CV",
+    "section": "",
+    "text": "Economics Graduate · Data Scientist · Quantitative Researcher\nLagos, Nigeria · Email · GitHub\nDownload Full CV (PDF)"
+  },
+  {
+    "objectID": "cv.html#executive-profile",
+    "href": "cv.html#executive-profile",
+    "title": "CV",
+    "section": "Executive Profile",
+    "text": "Executive Profile\n\nField Researcher · Water Access & Quality Survey (Lagos State)\nOctober 2026 – Present\n\nConduct structured household and water-vendor interviews alongside neighbourhood water-access and quality surveys across both high-income and low-to-middle-income communities in Lagos State.\nEnforce questionnaire accuracy, respondent verification, and field-level data quality controls during live data collection.\nApply ground-level survey experience directly to secondary household panel harmonisation and data-cleaning workflows.\n\nEconomics graduate combining longitudinal econometrics, machine learning, and Python data engineering to solve business, policy, and research problems. Experienced in harmonising multi-wave household surveys, building reproducible data pipelines, automating operational reconciliation workflows, and mentoring quantitative researchers."
+  },
+  {
+    "objectID": "cv.html#education-academic-programs",
+    "href": "cv.html#education-academic-programs",
+    "title": "CV",
+    "section": "Education & Academic Programs",
+    "text": "Education & Academic Programs\nBSc (Hons) Economics · Lagos State University (LASU)\n2021 – 2025 · First-Class Honours (CGPA: 4.35 / 5.00)\nCoursework in econometrics, mathematical economics, macroeconomics, microeconomics, public finance, and quantitative research methods.\nComputer Science & Data Analytics · University of the People (UoP)\n2026 – Present\nFormal coursework in computer science, programming, database systems, and applied data analytics (including IBM Data Analytics modules)."
+  },
+  {
+    "objectID": "cv.html#fellowships-certifications",
+    "href": "cv.html#fellowships-certifications",
+    "title": "CV",
+    "section": "Fellowships & Certifications",
+    "text": "Fellowships & Certifications\n\nApplied Data Science Training — TS Academy (2026 – Present)\nHands-on training in Python, Pandas, NumPy, SQL, statistical modelling, machine learning workflows, and reproducible data pipelines.\nAspire Leaders Program (ALP) — Aspire Institute (2026)\nCompleted the 6-week global leadership, executive communication, and analytical problem-solving programme.\nData Analytics & Visualisation — 3 Million Technical Talents (3MTT) (2026)\nApplied training in data cleaning, exploratory analysis, and visual storytelling.\nGovernment Analytics Fellowship (2026)\nEmpirical and quantitative methods for public-sector data analysis and policy evaluation."
+  },
+  {
+    "objectID": "cv.html#experience",
+    "href": "cv.html#experience",
+    "title": "CV",
+    "section": "Experience",
+    "text": "Experience\n\nSales and Records Assistant · ALFA STORE\n2021 – 2026 · Seasonal\n\nMaintained sales, collections, returns, inventory quantity, and cost records for daily reconciliation.\nDeveloped a digital costing and reconciliation tool, reducing manual calculation time by approximately 80%.\nSupported customer transactions, stock tracking, and day-to-day operational problem-solving.\n\n\n\nUniversity Leadership & Quantitative Research Support · Lagos State University\n2021 – 2025\n\nSupported 25+ undergraduate research projects across research design, credible data sourcing, dataset cleaning, econometric estimation, and interpretation.\nRepresented 170+ students in faculty academic and welfare governance.\nOrganised 15+ peer tutorials per semester in quantitative methods and Excel, and supported academic orientation programmes.\n\n\n\nAcademic Mentor and Tutor · Afkindemy\n2019 – Present\n\nMentor 10+ students annually through university admission preparation and structured academic planning.\nTeach Mathematics, Economics, Government, and quantitative coursework.\nGuided 20+ students into competitive federal university programmes and supported 15+ students in achieving UTME/JAMB scores above 250.\n\n\n\nTeacher and Academic Mentor · Private Education\n2019 – 2022\n\nManaged a class of 25 pupils and adapted instruction to varied learning paces.\nMonitored academic progress and delivered structured feedback and targeted support."
+  },
+  {
+    "objectID": "cv.html#selected-case-studies",
+    "href": "cv.html#selected-case-studies",
+    "title": "CV",
+    "section": "Selected Case Studies",
+    "text": "Selected Case Studies\n\nNigeria GHS-Panel (2010–2024): Welfare Dynamics & ML Targeting — Harmonised 519 survey files across 5 waves (24,242 observations) to model inflation shocks via TWFE/CRE and achieve 81.7% out-of-wave targeting precision.\nBank Marketing: Smarter Campaign Targeting — Built a leakage-free classification and customer-ranking pipeline achieving 0.800 ROC-AUC and 4.47× top-decile lift.\nEconomic Data Pipeline & Research Platform — Engineered a decoupled Python and Streamlit application for World Bank data retrieval, validation, checksum caching, and citation-ready exports.\nResearch Experience & Toolkit — Overview of empirical research assistance, data sourcing, and econometric workflows."
+  },
+  {
+    "objectID": "cv.html#technical-analytical-skills",
+    "href": "cv.html#technical-analytical-skills",
+    "title": "CV",
+    "section": "Technical & Analytical Skills",
+    "text": "Technical & Analytical Skills\n\nProgramming & Data Science: Python (Pandas, NumPy, SciPy, Statsmodels, Scikit-learn, Matplotlib), SQL / MySQL, Streamlit, Quarto, Git & GitHub, LaTeX\nEconometrics & Statistics: Stata, EViews, R, Excel, Panel Data (TWFE, CRE), Time-Series Analysis, Survey Weighting, Decomposition Methods\nResearch & Operations: Longitudinal Data Harmonisation, Data Validation & Auditing, Literature Synthesis, Technical Documentation, Mentorship"
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "A selection of applied projects spanning econometric analysis, machine learning, and data engineering. Each case study demonstrates my approach to transforming raw data into reproducible analysis, meaningful insights, and practical solutions. Explore projects by method or domain.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNigeria GHS-Panel (2010–2024): Welfare Dynamics & ML Targeting\n\n\n\nEconometrics\n\nMachine Learning\n\nPython\n\nPanel Data\n\n\n\nHarmonising 5 waves of Nigeria’s GHS-Panel (24,242 observations; 8,584 households) to model shock vulnerability and evaluate out-of-wave Proxy Means Testing.\n\n\n\nDec 1, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nBank Marketing: Who Is More Likely to Subscribe?\n\n\n\nMachine Learning\n\nClassification\n\nPython\n\nDecision Science\n\n\n\nA leakage-free customer-targeting and ranking study across 41,176 bank telemarketing records—achieving 0.800 ROC-AUC and 4.47× top-decile subscriber lift.\n\n\n\nNov 15, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nEconomic Research Data Platform\n\n\n\nData Engineering\n\nPython\n\nStreamlit\n\nResearch Tooling\n\n\n\nA browser-based research workspace and decoupled Python data service for querying World Bank Development Indicators, auditing coverage, validating caches with checksums, and…\n\n\n\nOct 20, 2026\n\n\n\n\n\n\n\n\n\n\n\nReusable Portfolio Website Framework\n\n\n\nWeb Development\n\nQuarto\n\nDocumentation\n\n\n\nHelping friends and colleagues present their work online with less dependence on coding.\n\n\n\nAug 20, 2026\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "projects/economic-data-pipeline.html",
+    "href": "projects/economic-data-pipeline.html",
+    "title": "Economic Research Data Platform",
+    "section": "",
+    "text": "View GitHub Repository Explore All Case Studies\nRequires no API key, paid service, user account, or external database—built for students, economists, and empirical analysts."
+  },
+  {
+    "objectID": "projects/economic-data-pipeline.html#the-research-engineering-problem",
+    "href": "projects/economic-data-pipeline.html#the-research-engineering-problem",
+    "title": "Economic Research Data Platform",
+    "section": "The research engineering problem",
+    "text": "The research engineering problem\nEmpirical economics projects routinely lose momentum before estimation even begins. Researchers download disconnected CSV spreadsheets, manually reshape wide country-year tables, discover missing observations late in modelling, and struggle to reconstruct exact indicator codes, retrieval timestamps, or API revisions months later.\nThe Economic Research Data Platform replaces ad-hoc manual downloads with a browser-based workspace backed by a standalone Python data service (src/platform_service.py). Users can compare up to 5 countries and 10 indicators across 1960 to the current year, inspect missingness and coverage gaps before modelling, and export clean CSV or multi-sheet Excel workbooks bundled with suggested citations and exact research settings."
+  },
+  {
+    "objectID": "projects/economic-data-pipeline.html#visual-walkthrough-interface-preview",
+    "href": "projects/economic-data-pipeline.html#visual-walkthrough-interface-preview",
+    "title": "Economic Research Data Platform",
+    "section": "Visual walkthrough & interface preview",
+    "text": "Visual walkthrough & interface preview\n\n\n\n\n01 · Platform Overview\n\n\n\n\n\n02 · Catalogue & Presets\n\n\n\n\n\n03 · Interactive Tables & Charts\n\n\n\n\n\n04 · Citation-Ready Exports"
+  },
+  {
+    "objectID": "projects/economic-data-pipeline.html#system-architecture-design-principles",
+    "href": "projects/economic-data-pipeline.html#system-architecture-design-principles",
+    "title": "Economic Research Data Platform",
+    "section": "System architecture & design principles",
+    "text": "System architecture & design principles\n\n\n1. Decoupled Python Data Engine\nsrc/platform_service.py encapsulates World Bank API pagination, HTTP timeouts, input validation, checksum caching, and export generation with zero Streamlit dependency and zero side effects on import.\n\n\n2. Fragment-Isolated Streamlit UI\napp.py separates the query builder and result views into independent Streamlit fragments—changing selections or switching tabs never triggers redundant API calls, chart rebuilds, or workbook regeneration.\n\n\n3. Epistemic & Provenance Discipline\nMissing economic observations are never filled, interpolated, or replaced by zero. Every export records retrieval timestamps, World Bank API update dates, source URLs, and indicator definitions."
+  },
+  {
+    "objectID": "projects/economic-data-pipeline.html#capabilities-provenance-engineering-details",
+    "href": "projects/economic-data-pipeline.html#capabilities-provenance-engineering-details",
+    "title": "Economic Research Data Platform",
+    "section": "Capabilities, provenance & engineering details",
+    "text": "Capabilities, provenance & engineering details\n\n1. Researcher Workflow & Workspace2. Cache Policy & Data Provenance3. Architecture & Automated Test Suite\n\n\nThe interface guides users from catalogue discovery to documented dataset export in five structured steps:\n\nCatalogue Loading: Fetches dynamic country and World Development Indicators (Source 2) catalogues—excluding regional/income aggregates—and reuses validated caches on subsequent sessions.\nPresets & Indicator Search: Offers quick-start research presets (Growth & Inflation, Employment, Trade & Investment) alongside search by indicator name, code, or definition (up to 10 indicators per build).\nCountry & Horizon Selection: Supports multi-country comparisons (up to 5 countries) from 1960 to the current year, with period shortcuts for the last 10 completed calendar years and since 2000.\nFive-Tab Interactive Inspection:\n\nData Table: Complete annual (country, year) grid with readable column headings and an original indicator-code toggle.\nCharts: Interactive series plots with indicator switching, country highlighting, zoom, PNG export, separate indicator scales, and preserved missing-year gaps.\nCoverage: Completeness percentages alongside first and last observed years per series.\nIndicator Guide: Full World Bank definitions, units, provider attributions, and dataset IDs.\nSources: Retrieval status, retrieval timestamp, API update date, source URLs, and targeted retry for failed series only without discarding successful observations.\n\nReproducible Downloads: In-memory CSV or documented Excel workbook (generated once per dataset and reused without app reruns), paired with a downloadable suggested citation and a JSON record of exact query settings.\n\n\n\nTo balance speed with strict empirical reproducibility, caching and legacy archives follow explicit integrity rules:\n\n\n\n\n\n\n\nPolicy Dimension\nImplementation Rule\n\n\n\n\nCache TTL & Identity\nValid for 24 hours, keyed by API URL, source ID, country, indicator, start year, and end year\n\n\nSchema & Checksum Checks\nStores schema version, timestamp, and checksum; validates country/indicator identity, year bounds, unique years, finite numbers, and metadata\n\n\nAtomic Writes & Corruption\nReplaces cache files atomically; corrupt or invalid cache files are ignored, and failed requests are never cached as empty series\n\n\nStale-Cache Fallback\nIf the World Bank API is unreachable, an expired but valid matching cache is served and explicitly labelled stale cache — API unavailable with its original retrieval timestamp\n\n\nLegacy Offline Archive\nOriginal local CSVs (data/raw/ and data/processed/) are never treated as verified API caches; an offline viewer displays them clearly labelled as an archive without current API provenance\n\n\n\n\n\nThe repository separates the interactive web platform, reusable backend modules, regression tests, and preserved legacy CLI scripts:\n\n\n\n\n\n\n\nModule / File\nRole in System\n\n\n\n\napp.py\nStreamlit interface, session state management, and fragment-isolated builder/results rendering\n\n\nsrc/platform_service.py\nReusable World Bank API client, atomic cache manager, quality validator, and CSV/Excel builder\n\n\nsrc/research_experience.py\nResearch presets, readable coverage summaries, gap-preserving charts, and citation/JSON generators\n\n\nconfig.py\nStarting frontend defaults (e.g., GDP growth & inflation) without overriding custom researcher requests\n\n\ntests/test_backend.py & tests/test_app.py\n34 deterministic tests using mocked API responses and isolated temporary caches covering pagination, cache corruption, timeouts, stale fallback, partial retries, chart gaps, and browser flows\n\n\nscripts/verify_original_data.py\nVerifies SHA-256 checksums (dataset_hashes_before.json) across all 13 original files without modifying them"
+  },
+  {
+    "objectID": "projects/economic-data-pipeline.html#methodological-deployment-boundaries",
+    "href": "projects/economic-data-pipeline.html#methodological-deployment-boundaries",
+    "title": "Economic Research Data Platform",
+    "section": "Methodological & deployment boundaries",
+    "text": "Methodological & deployment boundaries\n\nEphemeral cloud cache storage: Prepared for Streamlit Community Cloud (docs/DEPLOYMENT.md), where local container files may reset across restarts. Caches act strictly as a performance optimisation rather than durable storage—researchers are advised to retain downloaded workbooks and JSON provenance logs.\nChecksums vs. authenticity signatures: Cache checksums verify file integrity against accidental corruption rather than cryptographic origin signing.\nUpstream World Bank revisions: Because World Bank Open Data periodically revises historical macroeconomic series, downloaded citation files and JSON settings logs preserve exact retrieval dates and definitions for future auditability."
+  },
+  {
+    "objectID": "projects/reusable-portfolio.html",
+    "href": "projects/reusable-portfolio.html",
+    "title": "Reusable Portfolio Website Framework",
+    "section": "",
+    "text": "Web development Documentation Practical problem-solving"
+  },
+  {
+    "objectID": "projects/reusable-portfolio.html#the-problem-wanting-a-portfolio-but-not-knowing-how-to-build-one",
+    "href": "projects/reusable-portfolio.html#the-problem-wanting-a-portfolio-but-not-knowing-how-to-build-one",
+    "title": "Reusable Portfolio Website Framework",
+    "section": "The problem: wanting a portfolio, but not knowing how to build one",
+    "text": "The problem: wanting a portfolio, but not knowing how to build one\nFriends and colleagues wanted their own portfolio websites to present their skills, projects, and professional background. Many could not code or were uncomfortable with basic programming. Building a website from scratch presented a barrier to making their work visible.\nThis project grew out of that need. I wanted to provide a reusable starting point that would reduce the amount of technical work required and make the process easier to understand."
+  },
+  {
+    "objectID": "projects/reusable-portfolio.html#my-approach",
+    "href": "projects/reusable-portfolio.html#my-approach",
+    "title": "Reusable Portfolio Website Framework",
+    "section": "My approach",
+    "text": "My approach\nI developed a portfolio framework around a consistent set of pages: an introduction, biography, projects, research, notes, CV, and contact information. The structure gives users a place for their material before they have to make decisions about layout or navigation.\nThe implementation uses Quarto, Markdown, and CSS. Content lives in editable source files, while the shared configuration and stylesheet provide navigation and a consistent appearance. A project template provides a repeatable structure for explaining the question, data, methods, findings, and limitations of new work."
+  },
+  {
+    "objectID": "projects/reusable-portfolio.html#making-reuse-practical",
+    "href": "projects/reusable-portfolio.html#making-reuse-practical",
+    "title": "Reusable Portfolio Website Framework",
+    "section": "Making reuse practical",
+    "text": "Making reuse practical\nThe project combines the website with guidance for maintaining it:\n\nReusable page and project layouts: a starting structure that can be personalised rather than built again from scratch.\nResponsive presentation: layouts that adapt to desktop and smaller screens.\nDownloadable materials: a place for a CV and supporting project files.\nAn editing guide: instructions for changing text, adding projects, replacing images, checking links, and previewing the site.\nA documented publishing workflow: editable source and generated website files are kept separate, with deployment through GitHub Pages.\n\nThe guide matters as much as the layout. Someone who receives a template also needs to know where their information goes and how to update it later."
+  },
+  {
+    "objectID": "projects/reusable-portfolio.html#my-contribution",
+    "href": "projects/reusable-portfolio.html#my-contribution",
+    "title": "Reusable Portfolio Website Framework",
+    "section": "My contribution",
+    "text": "My contribution\nI identified the need through friends and colleagues, shaped the content structure around their use case, supplied the initial portfolio materials, and refined the site and documentation through an iterative build. I used AI assistance for implementation and editing, while directing the project’s purpose and reviewing the result."
+  },
+  {
+    "objectID": "projects/reusable-portfolio.html#what-the-project-demonstrates",
+    "href": "projects/reusable-portfolio.html#what-the-project-demonstrates",
+    "title": "Reusable Portfolio Website Framework",
+    "section": "What the project demonstrates",
+    "text": "What the project demonstrates\nThis work connects a real need with a practical implementation: listening to potential users, defining a repeatable structure, integrating content and presentation, documenting maintenance, and taking a website through deployment.\nMy own portfolio provides a working example of the approach. The current outcome is a reusable foundation and an editing workflow; I have not measured adoption or time savings among other users."
+  },
+  {
+    "objectID": "projects/reusable-portfolio.html#limits-and-next-improvements",
+    "href": "projects/reusable-portfolio.html#limits-and-next-improvements",
+    "title": "Reusable Portfolio Website Framework",
+    "section": "Limits and next improvements",
+    "text": "Limits and next improvements\nThe current framework reduces the need to write website code from scratch. It still requires guided editing of text files and some setup to publish. It is not yet a fully no-code editor.\nThe next useful step is to observe a friend or colleague personalising a copy, record where they get stuck, and improve the instructions or editing experience. A guided form or visual editor could further reduce the technical steps, but those features are not part of the current implementation.\nView the source repository Read about my approach"
+  }
+]
