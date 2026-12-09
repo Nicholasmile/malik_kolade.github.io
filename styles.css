@@ -1,4 +1,4 @@
-/* ---------- Editorial Research Palette ---------- */
+﻿/* ---------- Editorial Research Palette ---------- */
 :root {
   --bg: #faf8f5;
   --surface: #ffffff;
@@ -15,6 +15,7 @@
   --font-mono: "JetBrains Mono", monospace;
 }
 
+body.quarto-dark,
 [data-bs-theme="dark"] {
   --bg: #0f1614;
   --surface: #16201d;
@@ -636,3 +637,5 @@ figcaption {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+body.quarto-dark .btn-primary-custom { color: #0f1614 !important; }
+
